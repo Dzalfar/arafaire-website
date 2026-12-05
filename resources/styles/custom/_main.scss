@@ -1,0 +1,314 @@
+//
+// Custom Main
+//
+// Add your own styles or override existing ones
+//
+// This file is included last, so you have access
+// to all Bootstrap and Codebase functions/mixins/styles etc
+// --------------------------------------------------
+
+// If you have many custom styles, you can create and import additional files
+// For example you can create _component1.scss and include it as follows:
+// @import 'component1';
+
+.file-input[type=file] {
+    overflow: hidden;
+}
+
+.file-input {
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    padding: 0.5625rem 0.75rem;
+    font-size: var(--ep-font-size-base);
+    font-weight: 400;
+    line-height: var(--ep-input-inner-height);
+    color: var(--ep-input-text-color, var(--ep-text-color-regular));
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border: 1 solid #dcdfe6;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px #dcdfe6 inset;
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+    appearance: none;
+}
+
+.file-input[type=file]::file-selector-button {
+    margin-right: 10px;
+    border: none;
+    padding : 0px 10px;
+    background: var(--ep-color-primary-dark-2);
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+    transition: background .2s ease-in-out;
+}
+  
+.file-input[type=file]::file-selector-button:hover {
+    background: var(--ep-color-primary-light-3);
+}
+
+.spacer {
+    height: 5px;
+    background: 0 0;
+}
+
+.c-pointer {
+    cursor: pointer !important;
+}
+
+*,*:focus,*:hover{
+    outline:none;
+}
+
+:root {
+    :focus-visible{
+        outline: none !important;
+    }
+    
+}
+.el-input__inner:focus {
+    outline: 0;
+    --tw-ring-shadow: none !important;
+}
+
+.dropdown-user {
+    min-width: 200px;
+}
+
+
+.dropdown-action {
+    min-width: 150px;
+}
+
+.text-pink {
+    color: #e02278;
+}
+
+.table-click  tbody  tr {
+    cursor : pointer;
+}
+
+
+
+.img-upload {
+	display: block;
+
+	.img-upload_wrapper {
+		position: relative;
+		display: flex;
+		-webkit-box-align: center;
+		align-items: center;
+		-webkit-box-pack: center;
+		justify-content: center;
+		flex-shrink: 0;
+		font-size: 1.25rem;
+		line-height: 1;
+		overflow: hidden;
+		user-select: none;
+		border-radius: 8px;
+		color: rgba(76, 78, 100, 0.6);
+		width: 100%;
+		height: 100%;
+		background-color: transparent;
+		border: 2px dashed rgba(76, 78, 100, 0.12);
+
+        :hover {
+            border: $primary;
+        }
+            
+        .img-upload-actions:hover {
+            opacity: 1;
+        }
+
+        .img-upload-actions {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            cursor: default;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            opacity: 0;
+            font-size: 20px;
+            background-color: var(--el-overlay-color-lighter);
+            transition: opacity var(--el-transition-duration);
+        }
+	}
+    
+	.img-upload_box {
+		width: 30px;
+		height: 30px;
+		display: flex;
+		border-radius: 8px;
+		-webkit-box-align: center;
+		align-items: center;
+		color: rgba(76, 78, 100, 0.54);
+		-webkit-box-pack: center;
+		justify-content: center;
+		background-color: rgba(109, 120, 141, 0.12);
+	}
+
+	input {
+		width: 100%;
+		height: 100%;
+		position: absolute;
+		left: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	.btn-remove {
+		position: absolute;
+		padding: 0px 5px;
+		top: -8px;
+		right: 6px;
+		color: #6c757d;
+		background: red;
+		border: none;
+		cursor: pointer;
+		border-radius: 50%;
+		z-index: 2;
+	}
+}
+
+.block-tabs .ep-tabs__header{
+    
+  background-color: $white;
+  box-shadow: 0 1px 2px rgba(darken($body-bg-dark, 2.5%), .5), 0 1px 2px rgba(darken($body-bg-dark, 2.5%), .5);
+}
+
+// ============================================
+// RESPONSIVE FIXES - Mobile / Tablet / Desktop
+// ============================================
+
+// Prevent horizontal overflow on all screens
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+    width: 100%;
+}
+
+// Main content container responsive
+#page-container,
+#main-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+@include media-breakpoint-down(sm) {
+    .ep-button {
+        white-space: normal;
+        height: auto;
+        line-height: 1.35;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+}
+
+// Ensure images don't overflow their containers
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+// Header responsive
+@include media-breakpoint-down(lg) {
+    #page-header {
+        .content-header {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+    }
+}
+
+// Content padding responsive
+@include media-breakpoint-down(md) {
+    .content {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    .content-full {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    // Heading sizes untuk mobile
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    h4 { font-size: 1.1rem; }
+
+    // Block responsive
+    .block {
+        margin-bottom: 1rem;
+    }
+    
+    // Card responsive - ensure no overflow
+    .card {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    // Table responsive
+    .table-responsive-sm {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+// Tablet fixes
+@include media-breakpoint-between(sm, lg) {
+    .content {
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
+    }
+}
+
+// ElDialog responsive
+@include media-breakpoint-down(md) {
+    .el-dialog {
+        width: 95% !important;
+        margin: 0 auto !important;
+    }
+
+    .el-dialog__body {
+        padding: 1rem !important;
+    }
+}
+
+// ElSelect full width on mobile
+@include media-breakpoint-down(md) {
+    .el-select {
+        width: 100% !important;
+    }
+}
+
+// Filter row responsive - stack columns
+@include media-breakpoint-down(md) {
+    .row.g-3 > [class*="col-md"] {
+        margin-bottom: 0.5rem;
+    }
+}
+
+// Lowongan detail - sticky sidebar fix on mobile
+@include media-breakpoint-down(lg) {
+    .sticky-top {
+        position: relative !important;
+        top: auto !important;
+    }
+}
+
+// Footer responsive
+@include media-breakpoint-down(md) {
+    #page-footer .content {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}

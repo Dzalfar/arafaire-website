@@ -1,0 +1,239 @@
+// ============================================================================
+// Arafaire Design System (from DESIGN.md - PJB/LPA/2026/159)
+// Concept: Homey, Ceria, Trusted
+// ============================================================================
+
+.arafaire-frontend {
+  --c-primary: #1D7364;
+  --c-primary-dark: #24413E;
+  --c-primary-soft: #2E8B7A;
+  --c-brand: #1A9B64;
+  --c-mint: #A8D5B5;
+  --c-mint-light: #E3F2E8;
+  --c-bg: #FAFAF8;
+  --c-white: #FFFFFF;
+  --c-text: #24413E;
+  --c-text-muted: #5F7A75;
+  --c-gold: #C9A24B;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 10px 30px rgba(36, 65, 62, 0.12);
+  --shadow-card: 0 6px 18px rgba(36, 65, 62, 0.10);
+
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  h1, h2, h3, .font-heading {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--c-primary-dark);
+  }
+
+  .arafaire-section-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--c-primary-dark);
+    letter-spacing: 0.02em;
+  }
+
+  .arafaire-bg-cream {
+    background-color: var(--c-bg);
+  }
+
+  .arafaire-bg-mint-soft {
+    background-color: rgba(227, 242, 232, 0.45);
+  }
+
+  /* Panel hijau diagonal (sisi kanan miring) */
+  .arafaire-panel-diagonal {
+    background: var(--c-primary);
+    color: #fff;
+    clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%);
+    padding: 44px 64px 44px 36px;
+    border-radius: var(--radius-sm);
+  }
+
+  @media (max-width: 639.98px) {
+    .arafaire-panel-diagonal {
+      clip-path: none;
+      padding: 28px 22px;
+      border-radius: var(--radius-md);
+    }
+  }
+
+  /* Frame foto hexagon memanjang */
+  .arafaire-hex-wrap {
+    position: relative;
+  }
+
+  .arafaire-hex-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -12px -12px -12px 0;
+    background: var(--c-primary-dark);
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 12% 100%, 0 50%);
+    z-index: 0;
+  }
+
+  .arafaire-hex-wrap > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .arafaire-hex-frame {
+    position: relative;
+    padding: 10px;
+    background: #fff;
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 12% 100%, 0 50%);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .arafaire-hex-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 12% 100%, 0 50%);
+  }
+
+  /* Banner judul section */
+  .arafaire-section-banner {
+    background: var(--c-primary);
+    color: #fff;
+    border-bottom-right-radius: var(--radius-lg);
+    padding: 32px 48px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .arafaire-section-banner h2 {
+    color: #fff !important;
+    text-transform: uppercase;
+    margin-bottom: 0;
+  }
+
+  /* Pill label */
+  .arafaire-pill {
+    display: inline-block;
+    background: var(--c-primary);
+    color: #fff;
+    font-weight: 700;
+    padding: 10px 28px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-soft);
+    letter-spacing: 0.04em;
+  }
+
+  .arafaire-pill--soft {
+    background: var(--c-mint-light);
+    color: var(--c-primary-dark);
+    border-radius: var(--radius-pill);
+    padding: 6px 16px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    box-shadow: none;
+  }
+
+  /* Dot pattern dekorasi */
+  .arafaire-dots {
+    width: 110px;
+    height: 110px;
+    background-image: radial-gradient(var(--c-primary) 1.5px, transparent 1.5px);
+    background-size: 14px 14px;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  /* Kartu */
+  .arafaire-card {
+    background: #fff;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: 26px;
+    border: 1px solid rgba(168, 213, 181, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .arafaire-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .arafaire-card:hover .arafaire-icon-circle {
+    transform: translateY(-3px) scale(1.05);
+  }
+
+  /* Lingkaran ikon */
+  .arafaire-icon-circle {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: var(--c-mint-light);
+    display: grid;
+    place-items: center;
+    color: var(--c-primary-dark);
+    transition: transform 0.25s ease;
+  }
+
+  /* Tombol */
+  .arafaire-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+
+  .arafaire-btn-primary {
+    background: var(--c-primary);
+    color: #fff !important;
+    border-color: var(--c-primary);
+  }
+
+  .arafaire-btn-primary:hover {
+    background: var(--c-primary-dark);
+    border-color: var(--c-primary-dark);
+    color: #fff !important;
+  }
+
+  .arafaire-btn-outline {
+    background: transparent;
+    border: 2px solid var(--c-primary);
+    color: var(--c-primary) !important;
+  }
+
+  .arafaire-btn-outline:hover {
+    background: var(--c-primary);
+    color: #fff !important;
+  }
+
+  /* Decorative triangle */
+  .arafaire-tri-corner {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    pointer-events: none;
+  }
+
+  /* Scroll Reveal */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
