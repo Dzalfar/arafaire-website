@@ -1,0 +1,1 @@
+import{aG as a}from"./id-BiLmCo0p.js";function n(){if(!arguments.length)return[];var e=arguments[0];return a(e)?e:[e]}const t={tab:"Tab",enter:"Enter",space:"Space",up:"ArrowUp",down:"ArrowDown",esc:"Escape",delete:"Delete",numpadEnter:"NumpadEnter",pageUp:"PageUp",pageDown:"PageDown",home:"Home",end:"End"};export{t as E,n as c};
