@@ -72,8 +72,8 @@ const form = ref({
 const submit = () => {
     loading.value = true;
     router.put(route('admin.wa-setting.update'), form.value, {
-        onSuccess: () => ElMessage.success('Pengaturan WhatsApp berhasil disimpan!'),
-        onError: () => ElMessage.error('Periksa kembali isian form.'),
+        onSuccess: () => ElMessage.success('WhatsApp settings saved successfully!'),
+        onError: () => ElMessage.error('Please check your form inputs.'),
         onFinish: () => { loading.value = false; },
     });
 };

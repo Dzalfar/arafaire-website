@@ -50,7 +50,7 @@ class CountryBiodataController extends Controller
         if ($request->filled('website')) {
             return response()->json([
                 'success' => false,
-                'message' => 'Permintaan tidak valid.',
+                'message' => 'Invalid request.',
             ], 422);
         }
 
@@ -59,7 +59,7 @@ class CountryBiodataController extends Controller
         if (!$link->isValid() || !$link->country) {
             return response()->json([
                 'success' => false,
-                'message' => 'Link biodata sudah tidak aktif atau kedaluwarsa.',
+                'message' => 'This biodata link is inactive or has expired.',
             ], 403);
         }
 

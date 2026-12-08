@@ -57,13 +57,13 @@ class ClientAccountController extends Controller
             if ($account->user) {
                 $account->user->update(['is_active' => $newStatus !== 'expired', 'aktif' => $newStatus !== 'expired' ? 1 : 0]);
             }
-            $msg = 'Akun client diaktifkan kembali.';
+            $msg = 'Client account reactivated.';
         } else {
             $account->update(['status' => 'disabled']);
             if ($account->user) {
                 $account->user->update(['is_active' => false, 'aktif' => 0]);
             }
-            $msg = 'Akun client dinonaktifkan.';
+            $msg = 'Client account disabled.';
         }
 
         return redirect()->back()->with('success', $msg);
@@ -75,7 +75,7 @@ class ClientAccountController extends Controller
         $user = $account->user;
 
         if (!$user) {
-            return redirect()->back()->with('error', 'User terkait tidak ditemukan.');
+            return redirect()->back()->with('error', 'Associated user not found.');
         }
 
         $plainPassword = Str::random(10);
@@ -105,7 +105,7 @@ class ClientAccountController extends Controller
             : null;
 
         return redirect()->back()
-            ->with('success', 'Password akun client berhasil direset.')
+            ->with('success', 'Client account password reset successfully.')
             ->with('generated_credentials', [
                 'client_name' => $user->nama,
                 'client_phone' => $phone,
@@ -129,6 +129,6 @@ class ClientAccountController extends Controller
             }
         });
 
-        return redirect()->back()->with('success', 'Akun client berhasil dihapus.');
+        return redirect()->back()->with('success', 'Client account deleted successfully.');
     }
 }

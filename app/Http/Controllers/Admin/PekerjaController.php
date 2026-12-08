@@ -118,20 +118,20 @@ class PekerjaController extends Controller
         ];
 
         $pesan = [
-            'lowongan_id.required' => 'Kategori Job / Lowongan wajib dipilih!',
-            'nama.required' => 'Nama calon pekerja wajib diisi!',
-            'tempat_lahir.required' => 'Tempat lahir wajib diisi!',
-            'tanggal_lahir.required' => 'Tanggal lahir wajib diisi!',
-            'alamat.required' => 'Alamat rumah wajib diisi!',
-            'phone.max' => 'Nomor telepon maksimal 150 karakter!',
-            'tanggal_masuk.required' => 'Tanggal masuk wajib diisi!',
-            'foto.image' => 'Foto utama harus berupa gambar!',
-            'foto.mimes' => 'Format foto utama harus JPEG, PNG, JPG, atau WEBP!',
-            'foto.max' => 'Ukuran foto utama maksimal 5 MB!',
-            'foto_passport.image' => 'Foto passport harus berupa gambar!',
-            'foto_passport.max' => 'Ukuran foto passport maksimal 5 MB!',
-            'foto_sim.image' => 'Foto SIM harus berupa gambar!',
-            'foto_sim.max' => 'Ukuran foto SIM maksimal 5 MB!',
+            'lowongan_id.required' => 'Job category is required!',
+            'nama.required' => 'Candidate full name is required!',
+            'tempat_lahir.required' => 'Place of birth is required!',
+            'tanggal_lahir.required' => 'Date of birth is required!',
+            'alamat.required' => 'Home address is required!',
+            'phone.max' => 'Phone number may not exceed 150 characters!',
+            'tanggal_masuk.required' => 'Join date is required!',
+            'foto.image' => 'Main photo must be an image!',
+            'foto.mimes' => 'Main photo must be JPEG, PNG, JPG, or WEBP!',
+            'foto.max' => 'Main photo may not exceed 5 MB!',
+            'foto_passport.image' => 'Passport photo must be an image!',
+            'foto_passport.max' => 'Passport photo may not exceed 5 MB!',
+            'foto_sim.image' => 'Driving license photo must be an image!',
+            'foto_sim.max' => 'Driving license photo may not exceed 5 MB!',
         ];
 
         $validator = Validator::make($request->all(), $rules, $pesan);
@@ -151,13 +151,13 @@ class PekerjaController extends Controller
                 return redirect()->route('admin.pekerja.show', [
                     'id' => $pekerja->id,
                     'auto_pdf' => 1
-                ])->with('success', 'Biodata pekerja berhasil disimpan!');
+                ])->with('success', 'Worker biodata saved successfully!');
             }
 
-            return redirect()->route('admin.pekerja.index')->with('success', 'Biodata pekerja berhasil ditambahkan!');
+            return redirect()->route('admin.pekerja.index')->with('success', 'Worker biodata added successfully!');
         } catch (\Exception $e) {
             DB::rollback();
-            return back()->withErrors(['error' => 'Gagal menyimpan biodata: ' . $e->getMessage()]);
+            return back()->withErrors(['error' => 'Failed to save biodata: ' . $e->getMessage()]);
         }
     }
 
@@ -218,13 +218,13 @@ class PekerjaController extends Controller
                 return redirect()->route('admin.pekerja.show', [
                     'id' => $pekerja->id,
                     'auto_pdf' => 1
-                ])->with('success', 'Biodata pekerja berhasil diperbarui!');
+                ])->with('success', 'Worker biodata updated successfully!');
             }
 
-            return redirect()->route('admin.pekerja.index')->with('success', 'Biodata pekerja berhasil diperbarui!');
+            return redirect()->route('admin.pekerja.index')->with('success', 'Worker biodata updated successfully!');
         } catch (\Exception $e) {
             DB::rollback();
-            return back()->withErrors(['error' => 'Gagal memperbarui biodata: ' . $e->getMessage()]);
+            return back()->withErrors(['error' => 'Failed to update biodata: ' . $e->getMessage()]);
         }
     }
 
@@ -381,7 +381,7 @@ class PekerjaController extends Controller
     public function updateStatus(Request $request, $id)
     {
         if (auth()->guard('admin')->user()?->isAdminIndonesia()) {
-            abort(403, 'Anda tidak memiliki akses untuk mengubah status penempatan pekerja.');
+            abort(403, 'You do not have permission to change worker placement status.');
         }
 
         $validator = Validator::make($request->all(), [
@@ -391,7 +391,7 @@ class PekerjaController extends Controller
         if ($validator->fails()) {
             return response()->json([
                 'success' => false,
-                'message' => 'Status tidak valid.',
+                'message' => 'Invalid status.',
                 'errors' => $validator->errors(),
             ], 422);
         }
@@ -473,14 +473,14 @@ class PekerjaController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Status pekerja berhasil diperbarui menjadi ' . $pekerja->status_label,
+                'message' => 'Worker status updated to ' . $pekerja->status_label,
                 'data' => $pekerja->fresh(['lowongan']),
             ]);
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal memperbarui status: ' . $e->getMessage(),
+                'message' => 'Failed to update status: ' . $e->getMessage(),
             ], 500);
         }
     }
@@ -593,13 +593,13 @@ class PekerjaController extends Controller
             DB::commit();
             return response()->json([
                 'success' => true,
-                'message' => 'Biodata pekerja berhasil dihapus!'
+                'message' => 'Worker biodata deleted successfully!'
             ]);
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal menghapus data: ' . $e->getMessage()
+                'message' => 'Failed to delete data: ' . $e->getMessage()
             ], 500);
         }
     }

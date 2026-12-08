@@ -57,7 +57,7 @@ class EnquiryController extends Controller
         $enquiry = ClientEnquiry::with('clientAccount')->findOrFail($id);
 
         if ($enquiry->clientAccount) {
-            return redirect()->back()->with('error', 'Enquiry ini sudah memiliki akun client.');
+            return redirect()->back()->with('error', 'This enquiry already has a client account.');
         }
 
         $adminId = auth()->guard('admin')->id();
@@ -132,7 +132,7 @@ class EnquiryController extends Controller
         });
 
         return redirect()->back()
-            ->with('success', 'Akun client berhasil dibuat.')
+            ->with('success', 'Client account created successfully.')
             ->with('generated_credentials', $result);
     }
 
@@ -144,7 +144,7 @@ class EnquiryController extends Controller
             'handled_by' => auth()->guard('admin')->id(),
         ]);
 
-        return redirect()->back()->with('success', 'Enquiry ditandai dibatalkan.');
+        return redirect()->back()->with('success', 'Enquiry marked as cancelled.');
     }
 
     public function destroy($id)
@@ -152,6 +152,6 @@ class EnquiryController extends Controller
         $enquiry = ClientEnquiry::findOrFail($id);
         $enquiry->delete();
 
-        return redirect()->back()->with('success', 'Enquiry berhasil dihapus.');
+        return redirect()->back()->with('success', 'Enquiry deleted successfully.');
     }
 }

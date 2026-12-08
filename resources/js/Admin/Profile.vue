@@ -54,7 +54,7 @@ export default {
     },
     data(){
         return {
-            title : "Tambah  Baru",
+            title : "Add New",
             disableKota : false,
             form : {
                 nama: this.data.nama,
@@ -86,8 +86,8 @@ export default {
                 onSuccess: () => {
                     return this.$swal.fire({
                         icon: 'success',
-                        title: 'Berhasil',
-                        text: `Profile Berhasil Diperbaharui!`,
+                        title: 'Success',
+                        text: `Profile updated successfully!`,
                         showCancelButton: false,
                         showConfirmButton: false,
                     });

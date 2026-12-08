@@ -73,8 +73,8 @@ class LoginController extends Controller
         ];
 
         $pesan = [
-            'email.required' => 'Username / Email Wajib Diisi!',
-            'password.required' => 'Password Wajib Diisi!',
+            'email.required' => 'Username / Email is required!',
+            'password.required' => 'Password is required!',
         ];
 
         $validator = Validator::make($request->all(), $rules, $pesan);
@@ -87,7 +87,7 @@ class LoginController extends Controller
                 if ($admin && !$admin->is_active) {
                     auth()->guard('admin')->logout();
                     return back()->withErrors([
-                        'email' => 'Akun Anda sedang dinonaktifkan. Hubungi Owner.',
+                        'email' => 'Your account is currently deactivated. Please contact the Owner.',
                     ]);
                 }
                 if ($admin) {

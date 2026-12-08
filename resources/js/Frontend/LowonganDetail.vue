@@ -218,7 +218,7 @@ const openOrderModal = (worker) => {
 
 const submitOrder = async () => {
     if (!orderForm.value.nama_majikan || !orderForm.value.no_wa_majikan || !orderForm.value.alamat_majikan) {
-        ElMessage.warning('Mohon lengkapi Nama, Nomor WA, dan Alamat Anda terlebih dahulu!');
+        ElMessage.warning('Please fill in your Name, WhatsApp Number, and Address first!');
         return;
     }
 
@@ -226,12 +226,12 @@ const submitOrder = async () => {
     try {
         const res = await axios.post(route('pemesanan.store'), orderForm.value);
         if (res.data.success && res.data.wa_url) {
-            ElMessage.success('Mengarahkan ke WhatsApp Admin...');
+            ElMessage.success('Redirecting to Admin WhatsApp...');
             showModal.value = false;
             window.location.href = res.data.wa_url;
         }
     } catch (err) {
-        ElMessage.error(err.response?.data?.message || 'Terjadi kesalahan saat mengirim data.');
+        ElMessage.error(err.response?.data?.message || 'An error occurred while submitting your request.');
     } finally {
         submitting.value = false;
     }

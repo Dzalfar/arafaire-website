@@ -74,10 +74,10 @@ export default {
             }
         },
         hapus(id){
-            ElMessageBox.alert('Data yang dihapus tidak bisa dikembalikan!', 'Peringatan', {
+            ElMessageBox.alert('Deleted data cannot be restored!', 'Warning', {
                 showCancelButton: true,
-                confirmButtonText: 'Ya!',
-                cancelButtonText: 'Tidak!',
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
                 type: 'warning',
             })
             .then(() => {
@@ -87,7 +87,7 @@ export default {
                         this.fetchData();
                         ElMessage({
                             type: 'success',
-                            message: 'Data Berhasil Dihapus!',
+                            message: 'Data deleted successfully!',
                         });
                     },
                 });

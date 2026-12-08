@@ -73,10 +73,10 @@ class UserController extends Controller
         ];
 
         $validator = Validator::make($request->all(), $rules, [
-            'current_password.required' => 'Password lama wajib diisi!',
-            'password.required' => 'Password baru wajib diisi!',
-            'password.min' => 'Password baru minimal 6 karakter!',
-            'password.confirmed' => 'Konfirmasi password tidak cocok!',
+            'current_password.required' => 'Current password is required!',
+            'password.required' => 'New password is required!',
+            'password.min' => 'New password must be at least 6 characters!',
+            'password.confirmed' => 'Password confirmation does not match!',
         ]);
         if ($validator->fails()) {
             return back()->withErrors($validator->errors());
@@ -84,7 +84,7 @@ class UserController extends Controller
 
         $user = auth()->guard('admin')->user();
         if (!Hash::check($request->current_password, $user->password)) {
-            return back()->withErrors(['current_password' => 'Password lama tidak sesuai!']);
+            return back()->withErrors(['current_password' => 'Current password is incorrect!']);
         }
 
         DB::beginTransaction();

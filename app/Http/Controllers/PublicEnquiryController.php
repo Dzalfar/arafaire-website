@@ -21,7 +21,7 @@ class PublicEnquiryController extends Controller
         if ($request->filled('website')) {
             return response()->json([
                 'success' => false,
-                'message' => 'Permintaan tidak valid.',
+                'message' => 'Invalid request.',
             ], 422);
         }
 
@@ -31,9 +31,9 @@ class PublicEnquiryController extends Controller
             'need_type' => 'required|string|max:100',
             'note' => 'nullable|string|max:1000',
         ], [
-            'name.required' => 'Nama lengkap wajib diisi.',
-            'phone.required' => 'Nomor WhatsApp / HP wajib diisi.',
-            'need_type.required' => 'Jenis kebutuhan wajib dipilih.',
+            'name.required' => 'Full name is required.',
+            'phone.required' => 'WhatsApp / Phone number is required.',
+            'need_type.required' => 'Service / need type is required.',
         ]);
 
         $normalizedPhone = WhatsappLinkService::normalizePhone($validated['phone']);

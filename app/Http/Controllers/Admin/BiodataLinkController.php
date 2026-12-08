@@ -40,7 +40,7 @@ class BiodataLinkController extends Controller
 
         ActivityLog::record('country.created', Country::class, $country->id, ['name' => $country->name]);
 
-        return back()->with('success', 'Negara berhasil ditambahkan.');
+        return back()->with('success', 'Country added successfully.');
     }
 
     public function store(Request $request)
@@ -62,7 +62,7 @@ class BiodataLinkController extends Controller
             'country_id' => $link->country_id,
         ]);
 
-        return back()->with('success', 'Link halaman biodata negara berhasil dibuat.');
+        return back()->with('success', 'Country biodata link created successfully.');
     }
 
     public function toggle($id)
@@ -74,7 +74,7 @@ class BiodataLinkController extends Controller
             'is_active' => $link->is_active,
         ]);
 
-        return back()->with('success', 'Status link berhasil diperbarui.');
+        return back()->with('success', 'Link status updated successfully.');
     }
 
     public function regenerate($id)
@@ -87,7 +87,7 @@ class BiodataLinkController extends Controller
 
         ActivityLog::record('biodata_link.regenerated', BiodataLink::class, $link->id);
 
-        return back()->with('success', 'Token link baru berhasil dibuat (link lama dinonaktifkan).');
+        return back()->with('success', 'New token generated successfully (old link deactivated).');
     }
 
     public function destroy($id)
@@ -96,6 +96,6 @@ class BiodataLinkController extends Controller
         ActivityLog::record('biodata_link.deleted', BiodataLink::class, $link->id);
         $link->delete();
 
-        return back()->with('success', 'Link berhasil dihapus.');
+        return back()->with('success', 'Link deleted successfully.');
     }
 }

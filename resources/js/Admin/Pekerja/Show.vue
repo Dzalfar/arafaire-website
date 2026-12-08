@@ -8,7 +8,7 @@
                 </div>
                 <div class="d-flex gap-2">
                     <Link :href="route('admin.pekerja.index')" class="btn btn-outline-secondary">
-                        <i class="fa fa-arrow-left me-1"></i> Kembali
+                        <i class="fa fa-arrow-left me-1"></i> Back
                     </Link>
                     <Link :href="route('admin.pekerja.edit', data.id)" class="btn btn-warning text-white">
                         <i class="fa fa-edit me-1"></i> Edit Biodata
@@ -28,7 +28,7 @@
                     <h5 class="block-title text-white mb-0">
                         <i class="fa fa-folder-open me-2"></i> DOKUMEN INTERNAL ADMIN (SIM &amp; PASSPORT)
                     </h5>
-                    <span class="badge bg-light text-dark">Hanya tersimpan di Web Admin (Tidak tampil di PDF)</span>
+                    <span class="badge bg-light text-dark">Admin Only (Not Shown in PDF)</span>
                 </div>
                 <div class="block-content p-4">
                     <el-row :gutter="24">
@@ -42,7 +42,7 @@
                                     <template v-if="data.sim && data.sim.length > 0">
                                         <span v-for="(item, idx) in data.sim" :key="idx" class="badge bg-primary me-1">{{ item }}</span>
                                     </template>
-                                    <span v-else class="text-muted small">- Belum ada data SIM -</span>
+                                    <span v-else class="text-muted small">- No driving license data -</span>
                                 </div>
                                 <div v-if="data.foto_sim_url || data.foto_sim">
                                     <img :src="data.foto_sim_url || data.foto_sim" alt="Foto SIM" class="img-fluid rounded border mb-2" style="max-height: 220px; object-fit: contain; background: #fff;" />

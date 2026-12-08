@@ -40,6 +40,6 @@ class WaSettingController extends Controller
             'account_valid_days' => $setting->account_valid_days,
         ]);
 
-        return back()->with('success', 'Pengaturan WhatsApp berhasil diperbarui!');
+        return back()->with('success', 'WhatsApp settings updated successfully!');
     }
 }

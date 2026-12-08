@@ -68,7 +68,7 @@ const submit = () => {
             form.password_confirmation = null;
             return ElMessage({
             type: 'success',
-            message: 'Password Berhasil Diperbaharui!',
+            message: 'Password updated successfully!',
             });
         },
     });

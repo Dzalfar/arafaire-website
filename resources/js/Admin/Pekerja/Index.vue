@@ -133,29 +133,29 @@
                 </div>
             </div>
 
-            <!-- Modal Ubah Status Cepat (Tersedia / Diterima) -->
-            <el-dialog v-model="showStatusDialog" title="Update Status Calon Pekerja" width="460px">
+            <!-- Quick Status Update Modal -->
+            <el-dialog v-model="showStatusDialog" title="Update Candidate Status" width="460px">
                 <el-form label-position="top" v-if="selectedRow">
                     <div class="mb-3 p-2 bg-light rounded">
                         <strong>{{ selectedRow.nama }}</strong> ({{ selectedRow.kode_pekerja }}) — {{ selectedRow.lowongan?.posisi }}
                     </div>
-                    <el-form-item label="Status Pekerja">
+                    <el-form-item label="Worker Status">
                         <el-select v-model="statusForm.status" class="w-100">
-                            <el-option label="Tersedia (Tampil di Web User)" value="tersedia" />
-                            <el-option label="Dalam Proses / Dipesan" value="dipesan" />
-                            <el-option label="Sudah Diterima Bekerja" value="diterima" />
-                            <el-option label="Nonaktif" value="nonaktif" />
+                            <el-option label="Available (Shown in Client Portal)" value="tersedia" />
+                            <el-option label="In Process / Reserved" value="dipesan" />
+                            <el-option label="Placed / Hired" value="diterima" />
+                            <el-option label="Inactive" value="nonaktif" />
                         </el-select>
                     </el-form-item>
-                    <el-form-item label="Tanggal Diterima" v-if="statusForm.status === 'diterima'">
+                    <el-form-item label="Placed Date" v-if="statusForm.status === 'diterima'">
                         <el-input type="date" v-model="statusForm.tanggal_diterima" />
                     </el-form-item>
-                    <el-form-item label="Nama Majikan Penerima (Opsional)" v-if="statusForm.status === 'diterima'">
-                        <el-input v-model="statusForm.nama_majikan" placeholder="Nama majikan yang menerima..." />
+                    <el-form-item label="Employer Name (Optional)" v-if="statusForm.status === 'diterima'">
+                        <el-input v-model="statusForm.nama_majikan" placeholder="Enter employer name..." />
                     </el-form-item>
                     <div class="text-end mt-3">
-                        <el-button @click="showStatusDialog = false">Batal</el-button>
-                        <el-button type="primary" @click="saveStatus">Simpan Status</el-button>
+                        <el-button @click="showStatusDialog = false">Cancel</el-button>
+                        <el-button type="primary" @click="saveStatus">Save Status</el-button>
                     </div>
                 </el-form>
             </el-dialog>
@@ -243,20 +243,20 @@ const openStatusModal = (row) => {
 const saveStatus = async () => {
     try {
         await axios.post(route('admin.pekerja.status', selectedRow.value.id), statusForm.value);
-        ElMessage.success('Status pekerja berhasil diperbarui!');
+        ElMessage.success('Worker status updated successfully!');
         showStatusDialog.value = false;
         fetchData(page.value);
     } catch (e) {
-        ElMessage.error('Gagal memperbarui status');
+        ElMessage.error('Failed to update status.');
     }
 };
 
 const hapus = (id) => {
-    ElMessageBox.confirm('Yakin ingin menghapus biodata pekerja ini?', 'Konfirmasi', {
+    ElMessageBox.confirm('Are you sure you want to delete this worker biodata?', 'Confirmation', {
         type: 'warning'
     }).then(async () => {
         await axios.delete(route('admin.pekerja.delete', id));
-        ElMessage.success('Data berhasil dihapus!');
+        ElMessage.success('Data deleted successfully!');
         fetchData(page.value);
     }).catch(() => {});
 };

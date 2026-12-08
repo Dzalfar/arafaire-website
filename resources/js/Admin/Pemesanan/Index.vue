@@ -118,14 +118,14 @@
                                         plain
                                         @click="updateOrderStatus(scope.row, 'batal')"
                                     >
-                                        Batal
+                                        Cancel
                                     </el-button>
                                     <el-tag
                                         v-if="scope.row.status !== 'diterima' && scope.row.pekerja?.status === 'diterima'"
                                         size="small"
                                         type="info"
                                     >
-                                        Sudah Diterima
+                                        Already Placed
                                     </el-tag>
                                     <el-button size="small" type="danger" plain @click="hapus(scope.row.id)">
                                         <i class="fa fa-trash"></i>

@@ -111,14 +111,52 @@
                     <p class="mb-0" style="color: #5F7A75;">Tailored placement for households, families, and commercial establishments</p>
                 </div>
 
-                <div class="row g-4 mb-5">
+                <div class="row g-4 mb-4">
                     <div v-for="(srv, idx) in recruitmentServices" :key="'rec-' + idx" class="col-12 col-sm-6 col-lg-3" data-reveal>
                         <div class="arafaire-card text-center h-100 d-flex flex-column align-items-center">
-                            <div class="arafaire-icon-circle mb-4">
-                                <i :class="srv.icon" class="fa-2x"></i>
+                            <div
+                                class="d-flex align-items-center justify-content-center mb-4 shadow-sm"
+                                :style="{ width: '74px', height: '74px', borderRadius: '20px', background: srv.bg, color: '#ffffff' }"
+                            >
+                                <i :class="srv.icon" style="font-size: 1.75rem;"></i>
                             </div>
                             <span class="arafaire-pill--soft mb-3">{{ srv.title }}</span>
                             <p class="small mb-0" style="color: #5F7A75;">{{ srv.desc }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Warranty Highlight Banner -->
+                <div class="mb-5" data-reveal>
+                    <div
+                        class="arafaire-card p-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-4"
+                        style="background: linear-gradient(135deg, #FFFFFF 0%, #F2FAF6 60%, #FDF8E8 100%); border: 1.5px solid #D4AF37;"
+                    >
+                        <div class="d-flex flex-column flex-sm-row align-items-center text-center text-sm-start gap-3">
+                            <div
+                                class="flex-shrink-0 d-flex align-items-center justify-content-center shadow"
+                                style="width: 74px; height: 74px; border-radius: 20px; background: linear-gradient(135deg, #B8860B, #E6BE53); color: #ffffff;"
+                            >
+                                <i class="fa fa-shield-alt" style="font-size: 2rem;"></i>
+                            </div>
+                            <div>
+                                <span class="badge rounded-pill px-3 py-1 mb-2" style="background: rgba(212, 175, 55, 0.18); color: #8A6508; font-weight: 700; letter-spacing: 0.5px;">
+                                    <i class="fa fa-award me-1"></i> OFFICIAL PLACEMENT WARRANTY
+                                </span>
+                                <h4 class="fw-bold mb-1" style="color: #0E4D45;">Warranty Fixed for 6–12 Months</h4>
+                                <p class="small mb-0" style="color: #5F7A75; max-width: 620px;">
+                                    Enjoy complete peace of mind with our fixed 6–12 month placement warranty, covering candidate replacement support and continuous assistance for your household or business.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex-shrink-0 text-center">
+                            <div
+                                class="px-4 py-3 rounded-4 text-white fw-bold shadow-sm"
+                                style="background: linear-gradient(135deg, #0E4D45, #1A9B64); min-width: 170px;"
+                            >
+                                <div style="font-size: 1.45rem; line-height: 1.1; color: #F5D76E;">6–12 Months</div>
+                                <div class="small text-white-50 text-uppercase mt-1" style="letter-spacing: 0.8px; font-size: 0.7rem;">Fixed Warranty</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -131,8 +169,11 @@
                 <div class="row g-4">
                     <div v-for="(sup, idx) in supportServices" :key="'sup-' + idx" class="col-12 col-sm-6 col-lg-3" data-reveal>
                         <div class="arafaire-card text-center h-100 d-flex flex-column align-items-center">
-                            <div class="arafaire-icon-circle mb-4">
-                                <i :class="sup.icon" class="fa-2x"></i>
+                            <div
+                                class="d-flex align-items-center justify-content-center mb-4 shadow-sm"
+                                :style="{ width: '74px', height: '74px', borderRadius: '20px', background: sup.bg, color: '#ffffff' }"
+                            >
+                                <i :class="sup.icon" style="font-size: 1.75rem;"></i>
                             </div>
                             <span class="arafaire-pill--soft mb-3">{{ sup.title }}</span>
                             <p class="small mb-0" style="color: #5F7A75;">{{ sup.desc }}</p>
@@ -150,11 +191,11 @@
                     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-4">
                         <div>
                             <span class="arafaire-pill arafaire-pill--soft mb-2">JOB CATEGORIES</span>
-                            <h2 class="arafaire-section-title h2 mb-1">Pilih Kategori Job yang Dibutuhkan</h2>
-                            <p class="mb-0" style="color: #5F7A75;">Klik kategori Job untuk melihat foto &amp; profil calon pekerja yang tersedia</p>
+                            <h2 class="arafaire-section-title h2 mb-1">Choose the Job Category You Need</h2>
+                            <p class="mb-0" style="color: #5F7A75;">Explore our available job categories and submit an enquiry to view verified candidates</p>
                         </div>
                         <Link :href="route('lowongan')" class="arafaire-btn arafaire-btn-outline py-2 px-4">
-                            Semua Job <i class="fa fa-arrow-right ms-1"></i>
+                            All Jobs <i class="fa fa-arrow-right ms-1"></i>
                         </Link>
                     </div>
 
@@ -183,8 +224,8 @@
                 <div class="pt-4 border-top" style="border-color: rgba(168, 213, 181, 0.5) !important;" v-if="pekerjaTerbaru && pekerjaTerbaru.length > 0" data-reveal>
                     <div class="mb-4">
                         <span class="arafaire-pill arafaire-pill--soft mb-2">AVAILABLE CANDIDATES</span>
-                        <h2 class="arafaire-section-title h2 mb-1">Calon Pekerja Siap Kerja</h2>
-                        <p class="mb-0" style="color: #5F7A75;">Kandidat terbaru yang telah terverifikasi dan siap dipilih oleh majikan</p>
+                        <h2 class="arafaire-section-title h2 mb-1">Ready-to-Work Candidates</h2>
+                        <p class="mb-0" style="color: #5F7A75;">Latest verified candidates ready for employer selection</p>
                     </div>
                     <div class="row g-4">
                         <div v-for="item in pekerjaTerbaru" :key="item.id" class="col-12 col-md-6 col-lg-4">
@@ -197,12 +238,12 @@
                                         <div class="p-3 d-flex flex-column h-100">
                                             <span class="arafaire-pill--soft align-self-start mb-2" style="font-size: 0.75rem;">{{ item.lowongan?.posisi || 'Worker' }}</span>
                                             <h6 class="fw-bold mb-1" style="color: #24413E;">{{ item.nama }}</h6>
-                                            <div class="small mb-1" style="color: #5F7A75;"><i class="fa fa-user me-1"></i> {{ item.umur_hitung }} Thn ({{ item.status_perkawinan }})</div>
+                                            <div class="small mb-1" style="color: #5F7A75;"><i class="fa fa-user me-1"></i> {{ item.umur_hitung }} yrs ({{ item.status_perkawinan }})</div>
                                             <div class="small mb-1" style="color: #5F7A75;"><i class="fa fa-map-marker-alt me-1"></i> {{ item.tempat_lahir }}</div>
                                             <div class="small mb-3" style="color: #5F7A75;"><i class="fa fa-graduation-cap me-1"></i> {{ item.pendidikan_terakhir || '-' }}</div>
                                             <div class="mt-auto">
                                                 <Link :href="route('pekerja.detail', item.id)" class="arafaire-btn arafaire-btn-outline w-100 py-1 small">
-                                                    Pilih / Lihat Profil
+                                                    Select / View Profile
                                                 </Link>
                                             </div>
                                         </div>
@@ -228,8 +269,11 @@
                     <div v-for="(step, idx) in processSteps" :key="idx" class="col-12 col-md-4 col-lg-2" data-reveal>
                         <div class="arafaire-card p-3 text-center h-100 d-flex flex-column align-items-center" style="border: 1.5px solid #A8D5B5;">
                             <span class="arafaire-pill py-1 px-3 small mb-3" style="font-size: 0.75rem;">STEP {{ idx + 1 }}</span>
-                            <div class="arafaire-icon-circle mb-3" style="width: 60px; height: 60px;">
-                                <i :class="step.icon" class="fa-lg"></i>
+                            <div
+                                class="d-flex align-items-center justify-content-center mb-3 shadow-sm"
+                                :style="{ width: '60px', height: '60px', borderRadius: '16px', background: step.bg, color: '#ffffff' }"
+                            >
+                                <i :class="step.icon" style="font-size: 1.35rem;"></i>
                             </div>
                             <h6 class="fw-bold mb-2" style="color: #24413E;">{{ step.title }}</h6>
                             <p class="small mb-0" style="color: #5F7A75;">{{ step.desc }}</p>
@@ -250,8 +294,11 @@
                 <div class="row g-4">
                     <div v-for="(item, idx) in whyChoosePoints" :key="idx" class="col-12 col-md-6" data-reveal>
                         <div class="arafaire-card h-100 d-flex align-items-start gap-3">
-                            <div class="flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; background-color: #1A9B64; color: #fff;">
-                                <i class="fa fa-check"></i>
+                            <div
+                                class="flex-shrink-0 d-flex align-items-center justify-content-center shadow-sm"
+                                :style="{ width: '48px', height: '48px', borderRadius: '14px', background: item.bg, color: '#ffffff' }"
+                            >
+                                <i :class="item.icon" style="font-size: 1.15rem;"></i>
                             </div>
                             <div>
                                 <h5 class="fw-bold mb-1" style="color: #24413E;">{{ item.title }}</h5>
@@ -272,7 +319,7 @@
                         <h2 class="arafaire-section-title h2 mb-4">Dedicated to Long-Term Harmony</h2>
 
                         <div class="arafaire-card mb-3 d-flex align-items-start gap-3">
-                            <div class="arafaire-icon-circle flex-shrink-0" style="width: 56px; height: 56px;">
+                            <div class="flex-shrink-0 d-flex align-items-center justify-content-center shadow-sm" style="width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, #0E4D45, #1A9B64); color: #ffffff;">
                                 <i class="fa fa-handshake fa-lg"></i>
                             </div>
                             <div>
@@ -282,7 +329,7 @@
                         </div>
 
                         <div class="arafaire-card d-flex align-items-start gap-3">
-                            <div class="arafaire-icon-circle flex-shrink-0" style="width: 56px; height: 56px;">
+                            <div class="flex-shrink-0 d-flex align-items-center justify-content-center shadow-sm" style="width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, #C59B27, #E2B84A); color: #ffffff;">
                                 <i class="fa fa-heart fa-lg"></i>
                             </div>
                             <div>
@@ -313,8 +360,11 @@
                 <div class="row g-4">
                     <div v-for="(val, idx) in coreValues" :key="idx" class="col-12 col-sm-6 col-lg-3" data-reveal>
                         <div class="arafaire-card text-center h-100">
-                            <div class="arafaire-icon-circle mx-auto mb-3">
-                                <i :class="val.icon" class="fa-2x"></i>
+                            <div
+                                class="mx-auto mb-3 d-flex align-items-center justify-content-center shadow-sm"
+                                :style="{ width: '70px', height: '70px', borderRadius: '20px', background: val.bg, color: '#ffffff' }"
+                            >
+                                <i :class="val.icon" style="font-size: 1.7rem;"></i>
                             </div>
                             <h5 class="fw-bold mb-2" style="color: #1D7364;">{{ val.title }}</h5>
                             <p class="small mb-0" style="color: #5F7A75;">{{ val.desc }}</p>
@@ -494,44 +544,44 @@ const submitEnquiry = async () => {
 };
 
 const recruitmentServices = [
-    { icon: 'fa fa-home', title: 'Domestic Helper', desc: 'Trained household helpers skilled in cleaning, laundry, cooking, and daily home care.' },
-    { icon: 'fa fa-user-nurse', title: 'Elderly Care Assistants', desc: 'Patient, attentive caregivers experienced in supporting elderly family members.' },
-    { icon: 'fa fa-hard-hat', title: 'Skilled & General Workers', desc: 'Reliable drivers, waiters, hospitality staff, and general workers for businesses.' },
-    { icon: 'fa fa-file-signature', title: 'Documentation & Visa', desc: 'Complete handling of work permits, medical clearances, and legal documentation.' },
+    { icon: 'fa fa-home', bg: 'linear-gradient(135deg, #0E4D45, #1D8A6B)', title: 'Domestic Helper', desc: 'Trained household helpers skilled in cleaning, laundry, cooking, and daily home care.' },
+    { icon: 'fa fa-hand-holding-heart', bg: 'linear-gradient(135deg, #176B87, #38A3A5)', title: 'Elderly Care Assistants', desc: 'Patient, attentive caregivers experienced in supporting elderly family members.' },
+    { icon: 'fa fa-user-tie', bg: 'linear-gradient(135deg, #B8860B, #E0B243)', title: 'Skilled & General Workers', desc: 'Reliable drivers, waiters, hospitality staff, and general workers for businesses.' },
+    { icon: 'fa fa-file-signature', bg: 'linear-gradient(135deg, #1B4965, #2E8B7D)', title: 'Documentation & Visa', desc: 'Complete handling of work permits, medical clearances, and legal documentation.' },
 ];
 
 const supportServices = [
-    { icon: 'fa fa-comments', title: 'Interview Support', desc: 'Arranged video or in-person interviews so you can assess candidates directly.' },
-    { icon: 'fa fa-plane-arrival', title: 'Arrival Arrangements', desc: 'Airport pickup, welcoming coordination, and smooth handover to your home or business.' },
-    { icon: 'fa fa-hands-helping', title: 'Aftercare Support', desc: 'Continuous follow-up and mediation support after placement begins.' },
-    { icon: 'fa fa-chalkboard-teacher', title: 'Pre-Placement Briefing', desc: '2–3 days orientation covering local culture, expectations, and house rules.' },
+    { icon: 'fa fa-video', bg: 'linear-gradient(135deg, #0E4D45, #1A9B64)', title: 'Interview Support', desc: 'Arranged video or in-person interviews so you can assess candidates directly.' },
+    { icon: 'fa fa-plane-arrival', bg: 'linear-gradient(135deg, #1565C0, #26A69A)', title: 'Arrival Arrangements', desc: 'Airport pickup, welcoming coordination, and smooth handover to your home or business.' },
+    { icon: 'fa fa-hands-helping', bg: 'linear-gradient(135deg, #C59B27, #E6BE53)', title: 'Aftercare Support', desc: 'Continuous follow-up and mediation support after placement begins.' },
+    { icon: 'fa fa-graduation-cap', bg: 'linear-gradient(135deg, #1B6B56, #38B287)', title: 'Pre-Placement Briefing', desc: '1–2 days orientation covering local culture, expectations, and house rules.' },
 ];
 
 const processSteps = [
-    { icon: 'fa fa-clipboard-list', title: 'Understands Your Needs', desc: 'Share your household or business requirements with us.' },
-    { icon: 'fa fa-search', title: 'Find Suitable Candidates', desc: 'We shortlist verified profiles matching your criteria.' },
-    { icon: 'fa fa-video', title: 'Interview & Selection', desc: 'Review biodata and interview your preferred candidates.' },
-    { icon: 'fa fa-passport', title: 'Documentation & Visa', desc: 'We manage permits, medical checks, and travel papers.' },
-    { icon: 'fa fa-plane', title: 'Arrival Arrangement', desc: 'Coordinated arrival and pre-placement orientation.' },
-    { icon: 'fa fa-headset', title: 'Aftercare Support', desc: 'Ongoing check-ins for a smooth working relationship.' },
+    { icon: 'fa fa-clipboard-list', bg: 'linear-gradient(135deg, #0E4D45, #1D8A6B)', title: 'Understands Your Needs', desc: 'Share your household or business requirements with us.' },
+    { icon: 'fa fa-user-check', bg: 'linear-gradient(135deg, #176B87, #2E9CA6)', title: 'Find Suitable Candidates', desc: 'We shortlist verified profiles matching your criteria.' },
+    { icon: 'fa fa-video', bg: 'linear-gradient(135deg, #B8860B, #E0B243)', title: 'Interview & Selection', desc: 'Review biodata and interview your preferred candidates.' },
+    { icon: 'fa fa-passport', bg: 'linear-gradient(135deg, #1B4965, #2A7F8E)', title: 'Documentation & Visa', desc: 'We manage permits, medical checks, and travel papers.' },
+    { icon: 'fa fa-plane-departure', bg: 'linear-gradient(135deg, #157A6E, #34B38A)', title: 'Arrival Arrangement', desc: 'Coordinated arrival and 1–2 days pre-placement orientation.' },
+    { icon: 'fa fa-headset', bg: 'linear-gradient(135deg, #0E4D45, #25A56A)', title: 'Aftercare Support', desc: 'Ongoing check-ins for a smooth working relationship.' },
 ];
 
 const whyChoosePoints = [
-    { title: 'Officially Licensed Agency', desc: 'Registered and licensed in Brunei Darussalam under License No. PJB/LPA/2026/159.' },
-    { title: 'Verified & Screened Candidates', desc: 'Every candidate undergoes background verification, skill assessment, and medical checks.' },
-    { title: 'Transparent Selection Process', desc: 'View detailed candidate profiles, work experience, and language skills upfront.' },
-    { title: 'Pre-Placement Orientation', desc: '2–3 day briefing ensures workers understand Brunei culture and workplace expectations.' },
-    { title: 'End-to-End Documentation', desc: 'Hassle-free handling of contracts, visas, and regulatory approvals.' },
-    { title: 'Responsive Aftercare', desc: 'Dedicated support team ready to assist employers and workers post-arrival.' },
-    { title: 'Tailored Matching', desc: 'Personalized candidate recommendations aligned with your family or business needs.' },
-    { title: 'Direct WhatsApp Access', desc: 'Fast, clear communication directly with our Admin team without complicated steps.' },
+    { icon: 'fa fa-certificate', bg: 'linear-gradient(135deg, #0E4D45, #1A9B64)', title: 'Officially Licensed Agency', desc: 'Registered and licensed in Brunei Darussalam under License No. PJB/LPA/2026/159.' },
+    { icon: 'fa fa-user-shield', bg: 'linear-gradient(135deg, #176B87, #2E9CA6)', title: 'Verified & Screened Candidates', desc: 'Every candidate undergoes background verification, skill assessment, and medical checks.' },
+    { icon: 'fa fa-id-card', bg: 'linear-gradient(135deg, #C59B27, #E6BE53)', title: 'Transparent Selection Process', desc: 'View detailed candidate profiles, work experience, and language skills upfront.' },
+    { icon: 'fa fa-graduation-cap', bg: 'linear-gradient(135deg, #1B6B56, #38B287)', title: 'Pre-Placement Orientation', desc: '1–2 days briefing ensures workers understand Brunei culture and workplace expectations.' },
+    { icon: 'fa fa-file-contract', bg: 'linear-gradient(135deg, #1B4965, #2E8B7D)', title: 'End-to-End Documentation', desc: 'Hassle-free handling of contracts, visas, and regulatory approvals.' },
+    { icon: 'fa fa-headset', bg: 'linear-gradient(135deg, #0D6E6E, #22A699)', title: 'Responsive Aftercare', desc: 'Dedicated support team ready to assist employers and workers post-arrival.' },
+    { icon: 'fa fa-puzzle-piece', bg: 'linear-gradient(135deg, #B8860B, #D9A73B)', title: 'Tailored Matching', desc: 'Personalized candidate recommendations aligned with your family or business needs.' },
+    { icon: 'fab fa-whatsapp', bg: 'linear-gradient(135deg, #128C7E, #25D366)', title: 'Direct WhatsApp Access', desc: 'Fast, clear communication directly with our Admin team without complicated steps.' },
 ];
 
 const coreValues = [
-    { icon: 'fa fa-shield-alt', title: 'Integrity', desc: 'Honest, ethical practices in every placement and agreement.' },
-    { icon: 'fa fa-handshake', title: 'Trust', desc: 'Building confidence through transparency and dependable service.' },
-    { icon: 'fa fa-award', title: 'Professionalism', desc: 'High standards in screening, documentation, and communication.' },
-    { icon: 'fa fa-clock', title: 'Reliability', desc: 'Consistent support from your first enquiry to ongoing aftercare.' },
+    { icon: 'fa fa-shield-alt', bg: 'linear-gradient(135deg, #0E4D45, #1A9B64)', title: 'Integrity', desc: 'Honest, ethical practices in every placement and agreement.' },
+    { icon: 'fa fa-handshake', bg: 'linear-gradient(135deg, #176B87, #2E9CA6)', title: 'Trust', desc: 'Building confidence through transparency and dependable service.' },
+    { icon: 'fa fa-award', bg: 'linear-gradient(135deg, #C59B27, #E6BE53)', title: 'Professionalism', desc: 'High standards in screening, documentation, and communication.' },
+    { icon: 'fa fa-clock', bg: 'linear-gradient(135deg, #1B6B56, #38B287)', title: 'Reliability', desc: 'Consistent support from your first enquiry to ongoing aftercare.' },
 ];
 
 let observer = null;

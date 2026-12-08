@@ -27,7 +27,7 @@
                             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 border-bottom border-light pb-3 mb-3">
                                 <div>
                                     <h3 class="fw-bold text-white mb-0" style="letter-spacing: 3px;">ARAFAIRE</h3>
-                                    <small class="text-white-50">EMPLOYMENT AGENCY — BIODATA CALON PEKERJA</small>
+                                    <small class="text-white-50">EMPLOYMENT AGENCY — CANDIDATE BIODATA</small>
                                 </div>
                                 <div class="text-start text-sm-end">
                                     <div class="fw-bold fs-5 text-uppercase text-decoration-underline">
@@ -71,7 +71,7 @@
                                                 <td><strong>COMPLEXION:</strong> {{ pekerja.warna_kulit || 'Tanned' }}</td>
                                             </tr>
                                             <tr>
-                                                <td colspan="2"><strong>ADDRESS / DOMISILI:</strong> {{ pekerja.alamat }}</td>
+                                                <td colspan="2"><strong>ADDRESS:</strong> {{ pekerja.alamat }}</td>
                                             </tr>
                                         </tbody>
                                         </table>
@@ -139,36 +139,36 @@
                         </div>
                     </div>
 
-                    <!-- Right: Form Sederhana Majikan (Direct ke WhatsApp Admin) -->
+                    <!-- Right: Simple Employer Form (Direct to Admin WhatsApp) -->
                     <div class="col-12 col-lg-4">
                         <div class="card shadow border-0 sticky-top" style="top: 90px;">
                             <div class="card-header text-white py-3" style="background-color: #1D7364;">
                                 <h5 class="mb-0 text-white fw-bold">
-                                    <i class="fa fa-check-circle me-2"></i> Pilih Calon Pekerja Ini
+                                    <i class="fa fa-check-circle me-2"></i> Select This Candidate
                                 </h5>
-                                <small class="text-white-50">Isi form singkat di bawah ini untuk langsung terhubung ke WhatsApp Admin</small>
+                                <small class="text-white-50">Fill out the short form below to connect directly with our Admin on WhatsApp</small>
                             </div>
                             <div class="card-body p-4">
                                 <el-form label-position="top" @submit.prevent="submitOrder">
-                                    <el-form-item label="Nama Lengkap Majikan / Pemesan" required>
-                                        <el-input v-model="form.nama_majikan" placeholder="Contoh: Ibu Rina / Bpk. Budi" size="large" />
+                                    <el-form-item label="Employer Full Name" required>
+                                        <el-input v-model="form.nama_majikan" placeholder="e.g. Mrs. Rina / Mr. Ahmad" size="large" />
                                     </el-form-item>
 
-                                    <el-form-item label="Nomor WhatsApp / HP Aktif" required>
-                                        <el-input v-model="form.no_wa_majikan" placeholder="Contoh: 08123456789" size="large" />
+                                    <el-form-item label="Active WhatsApp / Phone Number" required>
+                                        <el-input v-model="form.no_wa_majikan" placeholder="e.g. +673 812 3456" size="large" />
                                     </el-form-item>
 
-                                    <el-form-item label="Alamat Lengkap / Kota Domisili" required>
-                                        <el-input v-model="form.alamat_majikan" type="textarea" :rows="3" placeholder="Masukkan alamat lengkap atau kota tempat tinggal Anda" />
+                                    <el-form-item label="Complete Address / City" required>
+                                        <el-input v-model="form.alamat_majikan" type="textarea" :rows="3" placeholder="Enter your complete address or city" />
                                     </el-form-item>
 
-                                    <el-form-item label="Catatan Tambahan (Opsional)">
-                                        <el-input v-model="form.catatan" type="textarea" :rows="2" placeholder="Kebutuhan khusus atau pertanyaan..." />
+                                    <el-form-item label="Additional Notes (Optional)">
+                                        <el-input v-model="form.catatan" type="textarea" :rows="2" placeholder="Special requirements or questions..." />
                                     </el-form-item>
 
                                     <button type="submit" class="btn btn-success w-100 py-3 fw-bold fs-6 shadow-sm" :disabled="loading">
                                         <i class="fab fa-whatsapp fa-lg me-2"></i>
-                                        {{ loading ? 'Memproses...' : 'Submit & Hubungi WA Admin' }}
+                                        {{ loading ? 'Processing...' : 'Submit & Contact Admin via WA' }}
                                     </button>
                                 </el-form>
                             </div>
@@ -208,7 +208,7 @@ const form = ref({
 
 const submitOrder = async () => {
     if (!form.value.nama_majikan || !form.value.no_wa_majikan || !form.value.alamat_majikan) {
-        ElMessage.warning('Mohon lengkapi Nama, Nomor WhatsApp, dan Alamat Anda!');
+        ElMessage.warning('Please fill in your Name, WhatsApp Number, and Address!');
         return;
     }
 
@@ -216,11 +216,11 @@ const submitOrder = async () => {
     try {
         const res = await axios.post(route('pemesanan.store'), form.value);
         if (res.data.success && res.data.wa_url) {
-            ElMessage.success('Berhasil! Mengarahkan ke WhatsApp Admin...');
+            ElMessage.success('Success! Redirecting to Admin WhatsApp...');
             window.location.href = res.data.wa_url;
         }
     } catch (e) {
-        ElMessage.error('Gagal mengirim permintaan. Pastikan seluruh kolom wajib sudah terisi.');
+        ElMessage.error('Failed to submit request. Please ensure all required fields are filled.');
     } finally {
         loading.value = false;
     }

@@ -85,7 +85,7 @@ export default {
     },
     data(){
         return {
-            title : "Tambah Lowongan Baru",
+            title : "Add New Job",
             disableKota : false,
             form : {
                 perusahaan: null,
@@ -102,7 +102,7 @@ export default {
     },
     created(){
         if(this.editMode){
-            this.title = "Ubah Lowongan";
+            this.title = "Edit Job";
             this.setValue();
         }
     },
@@ -129,11 +129,11 @@ export default {
                 onSuccess: () => {
                     return this.$swal.fire({
                         icon: 'success',
-                        title: 'Berhasil',
-                        text: `Lowongan Berhasil Disimpan!`,
+                        title: 'Success',
+                        text: `Job saved successfully!`,
                         showCancelButton: true,
-                        confirmButtonText: 'Tambah Lainnya',
-                        cancelButtonText: 'Kembali',
+                        confirmButtonText: 'Add Another',
+                        cancelButtonText: 'Back',
                     }).then((result) => {
                         if (result.isConfirmed) {
                             this.$inertia.visit(this.route("user.pendukung.create"));

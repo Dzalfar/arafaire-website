@@ -920,7 +920,7 @@ const submitForm = (openPdfAfterSave = false) => {
     router.post(url, form.value, {
         forceFormData: true,
         onError: (errs) => {
-            const firstMsg = Object.values(errs || {})[0] || 'Gagal menyimpan biodata. Periksa kembali kolom yang wajib diisi.';
+            const firstMsg = Object.values(errs || {})[0] || 'Failed to save biodata. Please check all required fields.';
             ElMessage.error(firstMsg);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         },

@@ -26,8 +26,8 @@ class PortalAuthController extends Controller
             'username' => 'required|string',
             'password' => 'required|string',
         ], [
-            'username.required' => 'Username wajib diisi.',
-            'password.required' => 'Password wajib diisi.',
+            'username.required' => 'Username is required.',
+            'password.required' => 'Password is required.',
         ]);
 
         if (!Auth::guard('web')->attempt([
@@ -35,7 +35,7 @@ class PortalAuthController extends Controller
             'password' => $credentials['password'],
         ])) {
             return back()->withErrors([
-                'login' => 'Username atau password tidak sesuai.',
+                'login' => 'Invalid username or password.',
             ])->onlyInput('username');
         }
 
@@ -44,7 +44,7 @@ class PortalAuthController extends Controller
         if ($user->role !== 'client' || !$user->is_active) {
             Auth::guard('web')->logout();
             return back()->withErrors([
-                'login' => 'Akun Anda tidak aktif atau bukan akun Client.',
+                'login' => 'Your account is inactive or not a valid Client account.',
             ]);
         }
 
@@ -53,7 +53,7 @@ class PortalAuthController extends Controller
         if (!$account || in_array($account->status, ['expired', 'disabled', 'deleted'], true)) {
             Auth::guard('web')->logout();
             return back()->withErrors([
-                'login' => 'Akun client Anda telah kedaluwarsa atau dinonaktifkan. Hubungi Admin Arafaire.',
+                'login' => 'Your client account has expired or been disabled. Please contact Arafaire Admin.',
             ]);
         }
 
@@ -72,7 +72,7 @@ class PortalAuthController extends Controller
             Auth::guard('web')->logout();
 
             return back()->withErrors([
-                'login' => 'Masa berlaku akun Anda telah berakhir. Hubungi Admin Arafaire untuk perpanjangan.',
+                'login' => 'Your account access period has ended. Please contact Arafaire Admin for an extension.',
             ]);
         } else {
             $account->update(['last_login_at' => now()]);

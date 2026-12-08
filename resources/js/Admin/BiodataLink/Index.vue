@@ -119,7 +119,7 @@ const fullUrl = (token) => `${window.location.origin}/biodata/${token}`;
 
 const copyUrl = async (token) => {
     await navigator.clipboard.writeText(fullUrl(token));
-    ElMessage.success('Link berhasil disalin!');
+    ElMessage.success('Link copied to clipboard!');
 };
 
 const createLink = () => {
@@ -127,7 +127,7 @@ const createLink = () => {
         onSuccess: () => {
             showLinkModal.value = false;
             linkForm.value = { country_id: '', expires_at: '' };
-            ElMessage.success('Link negara berhasil dibuat!');
+            ElMessage.success('Country link created successfully!');
         },
     });
 };
@@ -137,7 +137,7 @@ const createCountry = () => {
         onSuccess: () => {
             showCountryModal.value = false;
             countryForm.value = { name: '', iso_code: '' };
-            ElMessage.success('Negara berhasil ditambahkan!');
+            ElMessage.success('Country added successfully!');
         },
     });
 };
@@ -152,16 +152,16 @@ const regenerateLink = (id) => {
     ElMessageBox.confirm('Link lama tidak akan bisa dipakai lagi. Lanjutkan?', 'Regenerate Token', { type: 'warning' })
         .then(() => {
             router.post(route('admin.biodata-links.regenerate', id), {}, {
-                onSuccess: () => ElMessage.success('Token baru berhasil dibuat!'),
+                onSuccess: () => ElMessage.success('New token generated successfully!'),
             });
         }).catch(() => {});
 };
 
 const deleteLink = (id) => {
-    ElMessageBox.confirm('Hapus link biodata negara ini?', 'Konfirmasi', { type: 'warning' })
+    ElMessageBox.confirm('Delete this country biodata link?', 'Confirmation', { type: 'warning' })
         .then(() => {
             router.delete(route('admin.biodata-links.delete', id), {
-                onSuccess: () => ElMessage.success('Link dihapus.'),
+                onSuccess: () => ElMessage.success('Link deleted.'),
             });
         }).catch(() => {});
 };

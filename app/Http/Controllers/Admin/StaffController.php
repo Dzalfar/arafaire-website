@@ -19,7 +19,7 @@ class StaffController extends Controller
         $this->middleware(function ($request, $next) {
             $admin = auth()->guard('admin')->user();
             if (!$admin || !$admin->canManageStaff()) {
-                abort(403, 'Anda tidak memiliki izin untuk mengakses halaman Staff & Pengaturan WA.');
+                abort(403, 'You do not have permission to access Staff & WA Settings.');
             }
             return $next($request);
         });
@@ -126,7 +126,7 @@ class StaffController extends Controller
     public function destroy($id)
     {
         if ((int) auth()->guard('admin')->id() === (int) $id) {
-            return response()->json(['failed' => true, 'errors' => 'Tidak dapat menghapus akun yang sedang digunakan!'], 422);
+            return response()->json(['failed' => true, 'errors' => 'Cannot delete the account currently in use!'], 422);
         }
 
         DB::beginTransaction();

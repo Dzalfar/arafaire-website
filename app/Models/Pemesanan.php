@@ -40,7 +40,7 @@ class Pemesanan extends Model
         $labels = [
             'pending' => 'Baru Masuk (WA)',
             'dihubungi' => 'Sedang Diproses',
-            'diterima' => 'Deal / Pekerja Diterima',
+            'diterima' => 'Deal / Worker Placed',
             'batal' => 'Batal',
         ];
 

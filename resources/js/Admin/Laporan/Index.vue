@@ -125,12 +125,12 @@
                                 </el-tag>
                             </template>
                         </el-table-column>
-                        <el-table-column prop="tanggal_diterima" label="Tanggal Diterima" width="140" align="center">
+                        <el-table-column prop="tanggal_diterima" label="Placed Date" width="140" align="center">
                             <template #default="scope">
                                 {{ scope.row.tanggal_diterima || '-' }}
                             </template>
                         </el-table-column>
-                        <el-table-column prop="nama_majikan" label="Nama Majikan" min-width="150">
+                        <el-table-column prop="nama_majikan" label="Employer Name" min-width="150">
                             <template #default="scope">
                                 {{ scope.row.nama_majikan || '-' }}
                             </template>

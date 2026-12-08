@@ -132,15 +132,15 @@ const sortChange = (v) => {
 };
 
 const hapus = (id) => {
-    ElMessageBox.confirm('Data Job yang dihapus tidak bisa dikembalikan!', 'Peringatan', {
-        confirmButtonText: 'Ya, Hapus!',
-        cancelButtonText: 'Batal',
+    ElMessageBox.confirm('Deleted job data cannot be restored!', 'Warning', {
+        confirmButtonText: 'Yes, Delete!',
+        cancelButtonText: 'Cancel',
         type: 'warning',
     }).then(() => {
         router.delete(route('admin.lowongan.delete', { id: id }), {
             onSuccess: () => {
                 fetchData(1);
-                ElMessage.success('Job Berhasil Dihapus!');
+                ElMessage.success('Job deleted successfully!');
             },
         });
     }).catch(() => {});

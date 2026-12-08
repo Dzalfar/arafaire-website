@@ -157,7 +157,7 @@ const waLink = computed(() => {
     if (clean.startsWith('0')) {
         clean = '62' + clean.substring(1);
     }
-    const text = encodeURIComponent('Halo Admin ARAFAIRE, saya ingin berkonsultasi mengenai pemilihan calon pekerja.');
+    const text = encodeURIComponent('Hello ARAFAIRE Admin, I would like to consult regarding candidate selection.');
     return `https://wa.me/${clean}?text=${text}`;
 });
 

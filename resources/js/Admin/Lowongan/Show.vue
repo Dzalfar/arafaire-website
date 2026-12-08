@@ -1,23 +1,23 @@
 <template>
-    <base-layout title="Detail Relawan">
+    <base-layout title="Job Details">
         <div class="content">
             <div class="content-heading d-flex justify-content-between align-items-center">
-                <span>Detail Lowongan</span>
+                <span>Job Details</span>
                 <div class="space-x-1" v-if="['owner', 'admin_brunei'].includes($page.props.user?.level)">
                     <a :href="route('admin.lowongan.edit', {id : data.id})" class="ep-button">
                         <i class="si si-note me-1"></i>
-                        Ubah
+                        Edit
                     </a>
                     <el-button type="danger" @click.prevent="hapus(data.id)">
                         <i class="si si-trash me-1"></i>
-                        Hapus
+                        Delete
                     </el-button>
                 </div>
             </div>
             <div class="block block-rounded block-bordered">
                 <div class="block-content p-3">
                     <el-descriptions :column="1">
-                        <el-descriptions-item label="Perusahaan">{{ data.perusahaan }}</el-descriptions-item>
+                        <el-descriptions-item label="Company">{{ data.perusahaan }}</el-descriptions-item>
                         <el-descriptions-item label="Posisi">{{ data.posisi }}</el-descriptions-item>
                         <el-descriptions-item label="Lokasi">{{ data.lokasi }}</el-descriptions-item>
                         <el-descriptions-item label="Skill">{{ data.skill }}</el-descriptions-item>
@@ -28,7 +28,7 @@
                         <el-descriptions-item label="Deskripsi">{{ data.deskripsi }}</el-descriptions-item>
                         <el-descriptions-item label="Foto">
                             <img v-if="data.foto" :src="data.foto" alt="Foto Lowongan" style="max-width: 200px;"/>
-                            <span v-else>Tidak ada foto</span>
+                            <span v-else>No photo</span>
                         </el-descriptions-item>
                     </el-descriptions>
                 </div>
@@ -83,10 +83,10 @@ export default {
             }
         },
         hapus(id){
-            ElMessageBox.alert('Data yang dihapus tidak bisa dikembalikan!', 'Peringatan', {
+            ElMessageBox.alert('Deleted data cannot be restored!', 'Warning', {
                 showCancelButton: true,
-                confirmButtonText: 'Ya!',
-                cancelButtonText: 'Tidak!',
+                confirmButtonText: 'Yes',
+                cancelButtonText: 'No',
                 type: 'warning',
             })
             .then(() => {
@@ -96,7 +96,7 @@ export default {
                         this.fetchData();
                         ElMessage({
                             type: 'success',
-                            message: 'Data Berhasil Dihapus!',
+                            message: 'Data deleted successfully!',
                         });
                     },
                 });
