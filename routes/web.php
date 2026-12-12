@@ -83,13 +83,13 @@ Route::prefix('admin')->namespace('Admin')->name('admin.')->group(function () {
             Route::get('/data', 'PekerjaController@data')->name('data');
             Route::get('/create', 'PekerjaController@create')->name('create');
             Route::post('/store', 'PekerjaController@store')->name('store');
-            Route::get('/{id}', 'PekerjaController@show')->name('show');
-            Route::get('/{id}/edit', 'PekerjaController@edit')->name('edit');
-            Route::post('/{id}/update', 'PekerjaController@update')->name('update');
-            Route::post('/{id}/status', 'PekerjaController@updateStatus')->name('status');
-            Route::get('/{id}/pdf', 'PekerjaController@pdf')->name('pdf');
-            Route::get('/{id}/dokumen/{type}', 'PekerjaController@dokumen')->name('dokumen');
-            Route::delete('/{id}/delete', 'PekerjaController@destroy')->name('delete');
+            Route::get('/{id}', 'PekerjaController@show')->whereNumber('id')->name('show');
+            Route::get('/{id}/edit', 'PekerjaController@edit')->whereNumber('id')->name('edit');
+            Route::post('/{id}/update', 'PekerjaController@update')->whereNumber('id')->name('update');
+            Route::post('/{id}/status', 'PekerjaController@updateStatus')->whereNumber('id')->name('status');
+            Route::get('/{id}/pdf', 'PekerjaController@pdf')->whereNumber('id')->name('pdf');
+            Route::get('/{id}/dokumen/{type}', 'PekerjaController@dokumen')->whereNumber('id')->name('dokumen');
+            Route::delete('/{id}/delete', 'PekerjaController@destroy')->whereNumber('id')->name('delete');
         });
 
         // Master Work Preferences (Tambah / Ubah / Hapus langsung dari Form Pekerja)
@@ -110,10 +110,10 @@ Route::prefix('admin')->namespace('Admin')->name('admin.')->group(function () {
                 Route::get('/create', 'LowonganController@create')->name('create');
                 Route::post('/store', 'LowonganController@store')->name('store');
                 Route::get('/data', 'LowonganController@data')->name('data');
-                Route::get('/{id}', 'LowonganController@show')->name('show');
-                Route::get('/{id}/edit', 'LowonganController@edit')->name('edit');
-                Route::post('/{id}/update', 'LowonganController@update')->name('update');
-                Route::delete('/{id}/delete', 'LowonganController@destroy')->name('delete');
+                Route::get('/{id}', 'LowonganController@show')->whereNumber('id')->name('show');
+                Route::get('/{id}/edit', 'LowonganController@edit')->whereNumber('id')->name('edit');
+                Route::post('/{id}/update', 'LowonganController@update')->whereNumber('id')->name('update');
+                Route::delete('/{id}/delete', 'LowonganController@destroy')->whereNumber('id')->name('delete');
             });
 
             // Manajemen Pesanan Majikan (Log WA)
@@ -162,10 +162,10 @@ Route::prefix('admin')->namespace('Admin')->name('admin.')->group(function () {
                 Route::get('/create', 'StaffController@create')->name('create');
                 Route::post('/store', 'StaffController@store')->name('store');
                 Route::get('/data', 'StaffController@data')->name('data');
-                Route::get('/{id}', 'StaffController@show')->name('show');
-                Route::get('/{id}/edit', 'StaffController@edit')->name('edit');
-                Route::post('/{id}/update', 'StaffController@update')->name('update');
-                Route::delete('/{id}/hapus', 'StaffController@destroy')->name('delete');
+                Route::get('/{id}', 'StaffController@show')->whereNumber('id')->name('show');
+                Route::get('/{id}/edit', 'StaffController@edit')->whereNumber('id')->name('edit');
+                Route::post('/{id}/update', 'StaffController@update')->whereNumber('id')->name('update');
+                Route::delete('/{id}/hapus', 'StaffController@destroy')->whereNumber('id')->name('delete');
             });
 
             Route::get('/pengaturan-wa', 'WaSettingController@edit')->name('wa-setting.edit');

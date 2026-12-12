@@ -73,7 +73,7 @@ export default {
                 email: null,
                 username: null,
                 no_wa: '6281234567890',
-                level: 'admin',
+                level: 'admin_brunei',
                 password: null,
             },
             loading: false,
