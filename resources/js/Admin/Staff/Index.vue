@@ -27,11 +27,19 @@
                             </template>
                         </el-table-column>
                         <el-table-column prop="level_label" label="Role" width="150" />
-                        <el-table-column label="Actions" align="center" width="160">
+                        <el-table-column label="Actions" align="center" width="200">
                             <template #default="scope">
                                 <Link :href="route('admin.staff.edit', { id: scope.row.id })" class="btn btn-sm btn-warning text-white me-1">
                                     <i class="fa fa-edit me-1"></i> Edit
                                 </Link>
+                                <button
+                                    v-if="scope.row.id !== currentUserId"
+                                    type="button"
+                                    class="btn btn-sm btn-danger"
+                                    @click="deleteStaff(scope.row)"
+                                >
+                                    <i class="fa fa-trash me-1"></i> Delete
+                                </button>
                             </template>
                         </el-table-column>
                     </el-table>
@@ -42,9 +50,13 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import axios from 'axios';
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
+import { ElMessage, ElMessageBox } from 'element-plus';
+
+const page = usePage();
+const currentUserId = computed(() => page.props.user?.id);
 
 const data = ref([]);
 const isLoading = ref(true);
@@ -56,6 +68,34 @@ const fetchData = async () => {
         data.value = res.data.data || res.data;
     } finally {
         isLoading.value = false;
+    }
+};
+
+const deleteStaff = async (row) => {
+    try {
+        await ElMessageBox.confirm(
+            `Are you sure you want to delete staff account "${row.nama}" (${row.username})? This action cannot be undone.`,
+            'Delete Staff Account',
+            {
+                confirmButtonText: 'Delete',
+                cancelButtonText: 'Cancel',
+                type: 'warning',
+            }
+        );
+    } catch {
+        return;
+    }
+
+    try {
+        const res = await axios.delete(route('admin.staff.delete', { id: row.id }));
+        if (res.data?.failed) {
+            ElMessage.error(res.data.errors || 'Failed to delete staff account.');
+            return;
+        }
+        ElMessage.success('Staff account deleted successfully.');
+        await fetchData();
+    } catch (err) {
+        ElMessage.error(err.response?.data?.errors || 'Failed to delete staff account.');
     }
 };
 

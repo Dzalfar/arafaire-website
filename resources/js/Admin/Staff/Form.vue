@@ -44,9 +44,20 @@
                                 </el-form-item>
                             </el-col>
                         </el-row>
-                        <el-button native-type="submit" type="primary" :loading="loading">
-                            <i class="fa fa-check me-2"></i> Save
-                        </el-button>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <el-button native-type="submit" type="primary" :loading="loading">
+                                <i class="fa fa-check me-2"></i> Save
+                            </el-button>
+                            <el-button
+                                v-if="editMode && value && value.id !== $page.props.user?.id"
+                                type="danger"
+                                plain
+                                :loading="deleting"
+                                @click="deleteStaff"
+                            >
+                                <i class="fa fa-trash me-2"></i> Delete Account
+                            </el-button>
+                        </div>
                     </div>
                 </div>
             </el-form>
@@ -55,7 +66,9 @@
 </template>
 
 <script>
+import axios from 'axios';
 import { router } from '@inertiajs/vue3';
+import { ElMessage, ElMessageBox } from 'element-plus';
 
 export default {
     props: {
@@ -77,6 +90,7 @@ export default {
                 password: null,
             },
             loading: false,
+            deleting: false,
         };
     },
     created() {
@@ -99,6 +113,36 @@ export default {
                     this.loading = false;
                 },
             });
+        },
+        async deleteStaff() {
+            try {
+                await ElMessageBox.confirm(
+                    `Are you sure you want to delete staff account "${this.value.nama}" (${this.value.username})? This action cannot be undone.`,
+                    'Delete Staff Account',
+                    {
+                        confirmButtonText: 'Delete',
+                        cancelButtonText: 'Cancel',
+                        type: 'warning',
+                    }
+                );
+            } catch {
+                return;
+            }
+
+            this.deleting = true;
+            try {
+                const res = await axios.delete(this.route('admin.staff.delete', { id: this.value.id }));
+                if (res.data?.failed) {
+                    ElMessage.error(res.data.errors || 'Failed to delete staff account.');
+                    return;
+                }
+                ElMessage.success('Staff account deleted successfully.');
+                router.visit(this.route('admin.staff.index'));
+            } catch (err) {
+                ElMessage.error(err.response?.data?.errors || 'Failed to delete staff account.');
+            } finally {
+                this.deleting = false;
+            }
         }
     }
 };
