@@ -1,5 +1,9 @@
 <template>
     <base-layout title="Enquiry & Client Portal Access">
+        <Head>
+            <title>Contact &amp; Enquiry</title>
+            <meta name="description" content="Submit a recruitment enquiry or contact Arafaire Employment Agency in Kiarong, Brunei Darussalam via WhatsApp, phone, or email." head-key="description" />
+        </Head>
         <section class="py-5" style="min-height: 80vh; background: linear-gradient(180deg, #F4F9F7 0%, #FFFFFF 100%);">
             <div class="container py-2 py-md-4">
                 <div class="row g-4 align-items-stretch justify-content-center">
@@ -20,6 +24,24 @@
                                         <div>
                                             <div class="text-white-50" style="font-size: 11px;">WhatsApp Admin (Brunei)</div>
                                             <strong>+{{ cleanAdminWa }}</strong>
+                                        </div>
+                                    </a>
+                                    <a href="tel:+6738927926" class="text-white text-decoration-none d-flex align-items-center gap-3">
+                                        <span class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: rgba(255,255,255,0.16);">
+                                            <i class="fa fa-phone"></i>
+                                        </span>
+                                        <div>
+                                            <div class="text-white-50" style="font-size: 11px;">Telephone</div>
+                                            <strong>+673 892 7926</strong>
+                                        </div>
+                                    </a>
+                                    <a href="mailto:info@arafaire.com" class="text-white text-decoration-none d-flex align-items-center gap-3">
+                                        <span class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: rgba(255,255,255,0.16);">
+                                            <i class="fa fa-envelope"></i>
+                                        </span>
+                                        <div>
+                                            <div class="text-white-50" style="font-size: 11px;">Email</div>
+                                            <strong>info@arafaire.com</strong>
                                         </div>
                                     </a>
                                     <div class="d-flex align-items-start gap-3">
@@ -48,7 +70,7 @@
                             <h2 class="h4 fw-bold mb-1" style="color: #0E4D45;">Send Enquiry to Admin</h2>
                             <p class="small text-muted mb-4">Your enquiry will be saved and directed straight to Arafaire Admin on WhatsApp.</p>
 
-                            <el-form label-position="top" @submit.prevent="submitEnquiry">
+                            <el-form label-position="top" toolname="submit_client_enquiry" tooldescription="Submit a recruitment enquiry to Arafaire Employment Agency Admin via WhatsApp" @submit.prevent="submitEnquiry">
                                 <div class="row g-3">
                                     <div class="col-12 col-md-6">
                                         <el-form-item label="Full Name" required>
@@ -91,7 +113,7 @@
 
 <script setup>
 import { ref, computed } from 'vue';
-import { Link, usePage } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import axios from 'axios';
 import { ElMessage } from 'element-plus';
 

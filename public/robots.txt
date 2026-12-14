@@ -1,2 +1,8 @@
 User-agent: *
-Disallow:
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin/
+Disallow: /portal/
+Disallow: /biodata/
+
+Sitemap: https://arafaire.com/sitemap.xml

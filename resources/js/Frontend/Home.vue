@@ -1,7 +1,8 @@
 <template>
     <base-layout>
         <Head>
-            <title>Home - Arafaire Employment Agency</title>
+            <title>Home</title>
+            <meta name="description" content="Licensed recruitment agency in Brunei Darussalam (License No. PJB/LPA/2026/159) providing verified domestic helpers, elderly care assistants, drivers, waiters, and skilled workers." head-key="description" />
         </Head>
 
         <!-- 6.2 HERO SECTION -->
@@ -415,6 +416,24 @@
                                             <strong>Arafaire Employment Agency</strong>
                                         </div>
                                     </div>
+                                    <a href="tel:+6738927926" class="text-white text-decoration-none d-flex align-items-center gap-3">
+                                        <span class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: rgba(255,255,255,0.16);">
+                                            <i class="fa fa-phone"></i>
+                                        </span>
+                                        <div>
+                                            <div class="text-white-50" style="font-size: 11px;">Telephone</div>
+                                            <strong>+673 892 7926</strong>
+                                        </div>
+                                    </a>
+                                    <a href="mailto:info@arafaire.com" class="text-white text-decoration-none d-flex align-items-center gap-3">
+                                        <span class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: rgba(255,255,255,0.16);">
+                                            <i class="fa fa-envelope"></i>
+                                        </span>
+                                        <div>
+                                            <div class="text-white-50" style="font-size: 11px;">Email</div>
+                                            <strong>info@arafaire.com</strong>
+                                        </div>
+                                    </a>
                                     <div class="d-flex align-items-start gap-3">
                                         <span class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: rgba(255,255,255,0.16);">
                                             <i class="fa fa-map-marker-alt"></i>
@@ -434,7 +453,7 @@
                             <h3 class="arafaire-section-title h4 mb-1">Send a Quick Enquiry</h3>
                             <p class="small mb-4" style="color: #5F7A75;">Your enquiry will be directed straight to our Admin WhatsApp.</p>
 
-                            <el-form label-position="top" @submit.prevent="submitEnquiry">
+                            <el-form label-position="top" toolname="submit_client_enquiry" tooldescription="Submit a recruitment enquiry to Arafaire Employment Agency Admin via WhatsApp" @submit.prevent="submitEnquiry">
                                 <div class="row g-3">
                                     <div class="col-12 col-md-6">
                                         <el-form-item label="Your Name" required>

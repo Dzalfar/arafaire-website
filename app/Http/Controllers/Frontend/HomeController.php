@@ -17,10 +17,14 @@ class HomeController extends Controller
             '/images/banner/Agafia-Adda-Mandiri-PT-1.jpg'
         ];
 
-        $jobs = Lowongan::where('status', 'buka')
-            ->withCount(['pekerjaTersedia'])
-            ->latest()
-            ->get();
+        try {
+            $jobs = Lowongan::where('status', 'buka')
+                ->withCount(['pekerjaTersedia'])
+                ->latest()
+                ->get();
+        } catch (\Throwable $e) {
+            $jobs = collect();
+        }
 
         return Inertia::render('Home', [
             'banner' => $banner,
@@ -31,10 +35,14 @@ class HomeController extends Controller
 
     public function lowongan()
     {
-        $data = Lowongan::where('status', 'buka')
-            ->withCount(['pekerjaTersedia'])
-            ->latest()
-            ->get();
+        try {
+            $data = Lowongan::where('status', 'buka')
+                ->withCount(['pekerjaTersedia'])
+                ->latest()
+                ->get();
+        } catch (\Throwable $e) {
+            $data = collect();
+        }
 
         return Inertia::render('Lowongan', [
             'data' => $data

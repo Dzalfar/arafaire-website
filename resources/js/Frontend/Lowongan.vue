@@ -1,6 +1,9 @@
 <template>
     <base-layout>
-        <Head title="Available Jobs" />
+        <Head>
+            <title>Available Jobs</title>
+            <meta name="description" content="Browse available job categories and manpower positions managed by Arafaire Employment Agency in Brunei Darussalam." head-key="description" />
+        </Head>
 
         <!-- Hero Banner -->
         <div class="mb-4 p-4 p-md-5 w-100" style="background: linear-gradient(135deg, #0E4D45 0%, #1D7364 100%);">
@@ -35,7 +38,7 @@
                 <!-- Job Categories Grid -->
                 <div v-if="filteredJobs.length === 0" class="text-center py-5 bg-white rounded shadow-sm">
                     <i class="fa fa-briefcase fa-3x text-muted mb-3"></i>
-                    <h4 class="text-muted">No available jobs found</h4>
+                    <h2 class="h4 text-muted">No available jobs found</h2>
                 </div>
 
                 <div v-else class="row">
@@ -50,7 +53,7 @@
                                 </div>
                             </div>
                             <div class="card-body d-flex flex-column">
-                                <h4 class="card-title fw-bold mb-1" style="color: #0E4D45;">{{ job.posisi }}</h4>
+                                <h2 class="h4 card-title fw-bold mb-1" style="color: #0E4D45;">{{ job.posisi }}</h2>
                                 <p class="text-muted small mb-2">
                                     <i class="fa fa-map-marker-alt me-1"></i> {{ job.lokasi }}
                                 </p>

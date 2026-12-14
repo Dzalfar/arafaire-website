@@ -1,5 +1,9 @@
 <template>
     <base-layout>
+        <Head>
+            <title>About Us</title>
+            <meta name="description" content="Learn about Arafaire Employment Agency, a licensed Brunei recruitment agency (License No. PJB/LPA/2026/159) established in 2023." head-key="description" />
+        </Head>
         <div class="py-4 py-md-5 px-3 text-white text-center" style="background: linear-gradient(135deg, #1D7364 0%, #24413E 100%);">
             <h1 class="fw-bold text-white mb-2">About Arafaire Employment Agency</h1>
             <p class="lead mb-0" style="color: #E3F2E8;">Connecting Talent | Building Futures | Creating Opportunities</p>
@@ -17,7 +21,7 @@
                     </div>
                     <div class="col-md-6">
                         <span class="arafaire-pill arafaire-pill--soft mb-3">LICENSE NO. PJB/LPA/2026/159</span>
-                        <h3 class="arafaire-section-title h2 mb-3">Trusted Recruitment Agency in Brunei</h3>
+                        <h2 class="arafaire-section-title h2 mb-3">Trusted Recruitment Agency in Brunei</h2>
                         <p class="text-muted">
                             <strong>Arafaire Employment Agency</strong> specializes in recruiting, training, and placing skilled domestic and commercial workers for households and businesses in Brunei Darussalam.
                         </p>
@@ -30,3 +34,7 @@
         </div>
     </base-layout>
 </template>
+
+<script setup>
+import { Head } from '@inertiajs/vue3';
+</script>

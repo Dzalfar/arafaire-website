@@ -12,6 +12,7 @@ import { Vue3Mq } from "vue3-mq";
 // import * as ElementPlusIconsVue from '@element-plus/icons-vue';
 // import { Icon } from '@iconify/vue';
 import BaseLayout from './Frontend/Layouts/BaseLayout.vue';
+import { registerWebMcpTools } from './webmcp';
 import axios from 'axios';
 import dayjs from 'dayjs';
 import 'dayjs/locale/id';
@@ -43,6 +44,8 @@ createInertiaApp({
             },
         })
         .component('BaseLayout', BaseLayout);
+
+        registerWebMcpTools();
 
         return app.mount(el);
     },

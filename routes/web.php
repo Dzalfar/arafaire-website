@@ -18,6 +18,14 @@ Route::namespace('Frontend')->group(function () {
 
     Route::get('/panduan', 'HomeController@panduan')->name('panduan');
 
+    Route::get('/terms', function () {
+        return Inertia::render('Terms');
+    })->name('terms');
+
+    Route::get('/privacy', function () {
+        return Inertia::render('Privacy');
+    })->name('privacy');
+
     // Job / Lowongan & Katalog Calon Pekerja
     Route::get('/lowongan', 'HomeController@lowongan')->name('lowongan');
     Route::get('/lowongan/{id}', 'HomeController@lowonganDetail')->name('lowongan.detail');
@@ -30,6 +38,11 @@ Route::namespace('Frontend')->group(function () {
 // Public Client Enquiry (PRD Tahap 3)
 Route::get('/enquiry', 'PublicEnquiryController@create')->name('enquiry.create');
 Route::post('/enquiry', 'PublicEnquiryController@store')->middleware('throttle:5,1')->name('enquiry.store');
+
+// Agent-Readiness Discovery Endpoints
+Route::get('/sitemap.xml', 'AgentReadinessController@sitemap')->name('sitemap');
+Route::get('/llms.txt', 'AgentReadinessController@llmsTxt')->name('llms.txt');
+Route::get('/.well-known/mcp/server-card.json', 'AgentReadinessController@mcpServerCard')->name('mcp.server-card');
 
 // Country Biodata Public Wizard (PRD Tahap 5)
 Route::get('/biodata/{token}', 'CountryBiodataController@show')->name('biodata.public.show');

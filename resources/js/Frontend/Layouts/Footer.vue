@@ -30,14 +30,24 @@
                         </a>
                     </div>
 
-                    <!-- Alamat Lokasi -->
-                    <div class="d-flex align-items-start gap-2 small text-white-50">
-                        <i class="fa fa-map-marker-alt mt-1 flex-shrink-0" style="color: #A8D5B5;"></i>
-                        <div>
-                            Unit No.9, Block A, 2nd Floor<br />
-                            Simpang 188, Jalan Babu Raja,<br />
-                            Kiarong, Brunei Muara BE1318,<br />
-                            Brunei Darussalam
+                    <!-- Alamat Lokasi & Machine-Readable Contact -->
+                    <div class="d-flex flex-column gap-2 small text-white-50 mb-3">
+                        <a href="tel:+6738927926" class="footer-social-link">
+                            <i class="fa fa-phone flex-shrink-0" style="color: #A8D5B5;"></i>
+                            <span>+673 892 7926</span>
+                        </a>
+                        <a href="mailto:info@arafaire.com" class="footer-social-link">
+                            <i class="fa fa-envelope flex-shrink-0" style="color: #A8D5B5;"></i>
+                            <span>info@arafaire.com</span>
+                        </a>
+                        <div class="d-flex align-items-start gap-2">
+                            <i class="fa fa-map-marker-alt mt-1 flex-shrink-0" style="color: #A8D5B5;"></i>
+                            <div>
+                                Unit No.9, Block A, 2nd Floor<br />
+                                Simpang 188, Jalan Babu Raja,<br />
+                                Kiarong, Brunei Muara BE1318,<br />
+                                Brunei Darussalam
+                            </div>
                         </div>
                     </div>
                 </el-col>
@@ -57,6 +67,15 @@
 
             <el-row justify="center" class="pt-3" style="border-top: 1px solid rgba(168, 213, 181, 0.25);">
                 <el-col :xs="24" class="text-center">
+                    <nav aria-label="Footer" class="d-flex flex-wrap justify-content-center gap-3 mb-2 small">
+                        <Link href="/tentang-kami" class="footer-social-link">About Us</Link>
+                        <Link href="/layanan" class="footer-social-link">Services</Link>
+                        <Link href="/lowongan" class="footer-social-link">Available Jobs</Link>
+                        <Link href="/panduan" class="footer-social-link">Guide</Link>
+                        <Link href="/enquiry" class="footer-social-link">Contact</Link>
+                        <Link href="/terms" class="footer-social-link">Terms of Service</Link>
+                        <Link href="/privacy" class="footer-social-link">Privacy Policy</Link>
+                    </nav>
                     <p class="text-sm mb-0" style="color: #A8D5B5;">
                         &copy; 2026 Arafaire Employment Agency. Licensed No. PJB/LPA/2026/159
                     </p>
@@ -65,6 +84,10 @@
         </div>
     </footer>
 </template>
+
+<script setup>
+import { Link } from '@inertiajs/vue3';
+</script>
 
 <style scoped>
 .bg-footer {
