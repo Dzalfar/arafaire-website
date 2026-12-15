@@ -45,12 +45,6 @@ class MenuHelper
             "to" => "admin.lowongan.index",
         ]);
 
-        $menuData->push([
-            "icon" => "fab fa-whatsapp",
-            "name" => "Employer Orders",
-            "to" => "admin.pemesanan.index",
-        ]);
-
         $newEnquiriesCount = \App\Models\ClientEnquiry::where('status', 'new')->count();
         $pendingSelectionsCount = \App\Models\WorkerSelection::where('status', 'pending')->count();
 

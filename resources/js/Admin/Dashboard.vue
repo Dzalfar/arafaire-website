@@ -77,7 +77,7 @@
 
             <!-- Recent Workers & Recent Employer Orders -->
             <el-row :gutter="20">
-                <el-col :md="12" class="mb-4">
+                <el-col :md="24" class="mb-4">
                     <el-card shadow="hover">
                         <template #header>
                             <div class="d-flex justify-content-between align-items-center">
@@ -100,29 +100,6 @@
                             </div>
                         </div>
                         <el-empty v-else description="No worker biodata yet" :image-size="60" />
-                    </el-card>
-                </el-col>
-
-                <el-col :md="12" class="mb-4">
-                    <el-card shadow="hover">
-                        <template #header>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="fw-bold">Latest Employer Orders (Via Web)</span>
-                                <Link :href="route('admin.pemesanan.index')" class="btn btn-sm btn-success">View All</Link>
-                            </div>
-                        </template>
-                        <div v-if="recentPemesanan && recentPemesanan.length > 0">
-                            <div v-for="o in recentPemesanan" :key="o.id" class="d-flex justify-content-between align-items-center border-bottom py-2">
-                                <div>
-                                    <div class="fw-bold">{{ o.nama_majikan }} ({{ o.no_wa_majikan }})</div>
-                                    <small class="text-muted">Selected: <strong>{{ o.pekerja?.nama }}</strong> ({{ o.lowongan?.posisi }})</small>
-                                </div>
-                                <el-tag :type="o.status === 'diterima' ? 'success' : 'warning'" size="small">
-                                    {{ o.status_label }}
-                                </el-tag>
-                            </div>
-                        </div>
-                        <el-empty v-else description="No employer orders yet" :image-size="60" />
                     </el-card>
                 </el-col>
             </el-row>

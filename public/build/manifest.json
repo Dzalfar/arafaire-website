@@ -442,7 +442,7 @@
     "src": "resources/fonts/simple-line-icons/Simple-Line-Icons.woff2"
   },
   "resources/js/Admin/Auth/Login.vue": {
-    "file": "assets/Login-BWg2evt-.js",
+    "file": "assets/Login-B1o9C8wL.js",
     "name": "Login",
     "src": "resources/js/Admin/Auth/Login.vue",
     "isDynamicEntry": true,
@@ -536,7 +536,7 @@
     ]
   },
   "resources/js/Admin/Dashboard.vue": {
-    "file": "assets/Dashboard-DOSMjfXU.js",
+    "file": "assets/Dashboard-DBOAnjul.js",
     "name": "Dashboard",
     "src": "resources/js/Admin/Dashboard.vue",
     "isDynamicEntry": true,
@@ -1329,7 +1329,7 @@
     ]
   },
   "resources/js/admin.js": {
-    "file": "assets/admin-DrsWe05z.js",
+    "file": "assets/admin-c2xE6ltI.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true,
