@@ -126,6 +126,7 @@ Route::prefix('admin')->namespace('Admin')->name('admin.')->group(function () {
                 Route::get('/{id}', 'LowonganController@show')->whereNumber('id')->name('show');
                 Route::get('/{id}/edit', 'LowonganController@edit')->whereNumber('id')->name('edit');
                 Route::post('/{id}/update', 'LowonganController@update')->whereNumber('id')->name('update');
+                Route::post('/{id}/status', 'LowonganController@updateStatus')->whereNumber('id')->name('status');
                 Route::delete('/{id}/delete', 'LowonganController@destroy')->whereNumber('id')->name('delete');
             });
 

@@ -45,11 +45,20 @@
                                 </el-tag>
                             </template>
                         </el-table-column>
-                        <el-table-column prop="status" label="Status" width="120" sortable align="center">
+                        <el-table-column prop="status" label="Status" width="170" sortable align="center">
                             <template #default="scope">
-                                <el-tag :type="scope.row.status === 'buka' ? 'success' : 'danger'">
-                                    {{ scope.row.status === 'buka' ? 'Active (Open)' : 'Closed' }}
-                                </el-tag>
+                                <div class="d-flex align-items-center justify-content-center gap-2">
+                                    <el-switch
+                                        :model-value="scope.row.status === 'buka'"
+                                        :loading="togglingId === scope.row.id"
+                                        active-color="#198754"
+                                        inactive-color="#dc3545"
+                                        @change="(val) => toggleStatus(scope.row, val)"
+                                    />
+                                    <el-tag :type="scope.row.status === 'buka' ? 'success' : 'danger'" size="small">
+                                        {{ scope.row.status === 'buka' ? 'Open' : 'Closed' }}
+                                    </el-tag>
+                                </div>
                             </template>
                         </el-table-column>
                         <el-table-column label="Actions" align="center" width="180">
@@ -88,6 +97,7 @@ import { router, Link } from '@inertiajs/vue3';
 
 const data = ref([]);
 const isLoading = ref(true);
+const togglingId = ref(null);
 const searchKeyword = ref('');
 const limit = ref(25);
 const total = ref(0);
@@ -129,6 +139,22 @@ const fetchData = async (pg = 1, sort = null, sortDir = null) => {
 
 const sortChange = (v) => {
     fetchData(1, v.prop, v.order);
+};
+
+const toggleStatus = async (row, isOpen) => {
+    const nextStatus = isOpen ? 'buka' : 'tutup';
+    togglingId.value = row.id;
+    try {
+        const res = await axios.post(route('admin.lowongan.status', { id: row.id }), {
+            status: nextStatus,
+        });
+        row.status = nextStatus;
+        ElMessage.success(res.data?.message || (isOpen ? 'Job opened.' : 'Job closed.'));
+    } catch (error) {
+        ElMessage.error(error?.response?.data?.message || 'Failed to update job status.');
+    } finally {
+        togglingId.value = null;
+    }
 };
 
 const hapus = (id) => {

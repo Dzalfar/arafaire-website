@@ -101,8 +101,12 @@ class LowonganController extends Controller
         $rules = [
             'posisi' => 'required|string|max:255',
             'deskripsi' => 'required|string',
-            'foto' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'status' => 'nullable|in:buka,tutup',
         ];
+
+        if ($request->hasFile('foto')) {
+            $rules['foto'] = 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048';
+        }
 
         $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
@@ -136,6 +140,33 @@ class LowonganController extends Controller
             DB::rollback();
             return back()->withErrors(['error' => $e->getMessage()]);
         }
+    }
+
+    public function updateStatus(Request $request, $id)
+    {
+        $validator = Validator::make($request->all(), [
+            'status' => 'required|in:buka,tutup',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid status.',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+
+        $data = Lowongan::findOrFail($id);
+        $data->status = $request->status;
+        $data->save();
+
+        return response()->json([
+            'success' => true,
+            'status' => $data->status,
+            'message' => $data->status === 'buka'
+                ? 'Job set to Open (visible on website).'
+                : 'Job set to Closed (hidden from website).',
+        ]);
     }
 
     public function destroy($id)

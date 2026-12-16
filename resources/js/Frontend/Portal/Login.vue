@@ -32,6 +32,7 @@
                                         placeholder="e.g. client-4821"
                                         size="large"
                                         autocomplete="off"
+                                        @keydown.enter.prevent="focusPassword"
                                     />
                                     <div v-if="form.errors.username" class="text-danger small mt-1">{{ form.errors.username }}</div>
                                 </div>
@@ -39,12 +40,14 @@
                                 <div class="mb-4">
                                     <label class="form-label fw-semibold small" style="color: #0E4D45;">Password</label>
                                     <el-input
+                                        ref="passwordInput"
                                         v-model="form.password"
                                         name="portal_client_password"
                                         :type="showPassword ? 'text' : 'password'"
                                         placeholder="Enter password"
                                         size="large"
                                         autocomplete="new-password"
+                                        @keydown.enter.prevent="submit"
                                     >
                                         <template #suffix>
                                             <button
@@ -90,10 +93,15 @@ import { ref } from 'vue';
 import { Link, useForm } from '@inertiajs/vue3';
 
 const showPassword = ref(false);
+const passwordInput = ref(null);
 const form = useForm({
     username: '',
     password: '',
 });
+
+const focusPassword = () => {
+    passwordInput.value?.focus();
+};
 
 const submit = () => {
     form.post(route('portal.login.submit'));

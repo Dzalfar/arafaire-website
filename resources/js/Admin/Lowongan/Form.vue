@@ -33,7 +33,12 @@
                             </el-col>
                             <el-col :span="12">
                                 <el-form-item label="Skills" :error="errors.skill">
-                                    <el-input v-model="form.skill" />
+                                    <el-input
+                                        v-model="form.skill"
+                                        type="textarea"
+                                        :rows="4"
+                                        placeholder="Enter skills (press Enter for new line)..."
+                                    />
                                 </el-form-item>
                             </el-col>
                         </el-row>
@@ -44,10 +49,10 @@
                                 </el-form-item>
                             </el-col>
                             <el-col :md="8">
-                                <el-form-item label="Status" :error="errors.status" v-if="editMode">
-                                    <el-select v-model="form.status" placeholder="Select Status">
-                                        <el-option label="Open" value="buka"/>
-                                        <el-option label="Closed" value="tutup"/>
+                                <el-form-item label="Status" :error="errors.status">
+                                    <el-select v-model="form.status" placeholder="Select Status" class="w-100">
+                                        <el-option label="Open (Visible on Website)" value="buka"/>
+                                        <el-option label="Closed (Hidden from Website)" value="tutup"/>
                                     </el-select>
                                 </el-form-item>
                                 <el-form-item label="Photo URL (Optional)" :error="errors.foto">
@@ -136,7 +141,9 @@ export default {
                         cancelButtonText: 'Back',
                     }).then((result) => {
                         if (result.isConfirmed) {
-                            this.$inertia.visit(this.route("user.pendukung.create"));
+                            this.$inertia.visit(this.route("admin.lowongan.create"));
+                        } else {
+                            this.$inertia.visit(this.route("admin.lowongan.index"));
                         }
                     });
                 },

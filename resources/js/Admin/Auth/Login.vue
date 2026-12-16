@@ -25,13 +25,16 @@
                                                 v-model="form.email"
                                                 type="text"
                                                 placeholder="Enter Username / Email"
+                                                @keydown.enter.prevent="focusPassword"
                                             />
                                         </el-form-item>
                                         <el-form-item label="Password" :error="errors.password">
                                             <el-input
+                                                ref="passwordInput"
                                                 v-model="form.password"
                                                 :type="showPassword ? 'text' : 'password'"
                                                 placeholder="Enter password"
+                                                @keydown.enter.prevent="submit"
                                             >
                                                 <template #suffix>
                                                     <button
@@ -96,6 +99,9 @@ export default {
     },
 
     methods: {
+        focusPassword() {
+            this.$refs.passwordInput?.focus();
+        },
         submit() {
             this.loading = true;
             this.form.post(this.route('admin.login'), {

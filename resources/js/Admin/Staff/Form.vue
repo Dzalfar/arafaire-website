@@ -26,7 +26,11 @@
                             </el-col>
                             <el-col :md="12">
                                 <el-form-item label="Username" :error="errors?.username">
-                                    <el-input v-model="form.username" placeholder="Enter Username" />
+                                    <el-input
+                                        v-model="form.username"
+                                        placeholder="Enter Username"
+                                        @keydown.enter.prevent="$refs.passwordInput?.focus()"
+                                    />
                                 </el-form-item>
                             </el-col>
                             <el-col :md="12">
@@ -40,7 +44,13 @@
                             </el-col>
                             <el-col :md="12">
                                 <el-form-item :label="editMode ? 'New Password (Leave blank to keep current)' : 'Password'" :error="errors?.password">
-                                    <el-input v-model="form.password" type="password" placeholder="Enter password" show-password />
+                                    <el-input
+                                        ref="passwordInput"
+                                        v-model="form.password"
+                                        type="password"
+                                        placeholder="Enter password"
+                                        show-password
+                                    />
                                 </el-form-item>
                             </el-col>
                         </el-row>

@@ -10,20 +10,37 @@
                     <div class="block-content p-4" v-loading="loading">
                         <el-col :span="12">
                             <el-form-item label="Current Password" :error="errors.current_password">
-                                <el-input v-model="form.current_password" type="password" placeholder="Enter current password"
-                                    show-password />
+                                <el-input
+                                    v-model="form.current_password"
+                                    type="password"
+                                    placeholder="Enter current password"
+                                    show-password
+                                    @keydown.enter.prevent="newPasswordInput?.focus()"
+                                />
                             </el-form-item>
                         </el-col>
                         <el-col :span="12">
                             <el-form-item label="New Password" :error="errors.password">
-                                <el-input v-model="form.password" type="password" placeholder="Enter new password"
-                                    show-password />
+                                <el-input
+                                    ref="newPasswordInput"
+                                    v-model="form.password"
+                                    type="password"
+                                    placeholder="Enter new password"
+                                    show-password
+                                    @keydown.enter.prevent="confirmPasswordInput?.focus()"
+                                />
                             </el-form-item>
                         </el-col>
                         <el-col :span="12">
                             <el-form-item label="Confirm New Password" :error="errors.password_confirmation">
-                                <el-input v-model="form.password_confirmation" type="password" placeholder="Confirm new password"
-                                    show-password />
+                                <el-input
+                                    ref="confirmPasswordInput"
+                                    v-model="form.password_confirmation"
+                                    type="password"
+                                    placeholder="Confirm new password"
+                                    show-password
+                                    @keydown.enter.prevent="submit"
+                                />
                             </el-form-item>
                         </el-col>
                         <el-button native-type="submit" type="primary" :loading="loading">
@@ -48,6 +65,8 @@ const props = defineProps({
     }
 });
 const loading = ref(false);
+const newPasswordInput = ref(null);
+const confirmPasswordInput = ref(null);
 const form = useForm({
     current_password: null,
     password: null,

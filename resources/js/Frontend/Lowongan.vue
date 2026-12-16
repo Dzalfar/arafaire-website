@@ -62,7 +62,7 @@
                                 </p>
                                 <div class="mb-3" v-if="job.skill">
                                     <small class="text-muted fw-semibold d-block mb-1">Key Skills:</small>
-                                    <span class="badge bg-light text-dark border">{{ job.skill }}</span>
+                                    <div class="bg-light text-dark border rounded-2 px-2 py-1 small" style="white-space: pre-line;">{{ job.skill }}</div>
                                 </div>
                                 <Link :href="route('enquiry.create')" class="arafaire-btn arafaire-btn-primary w-100 py-2">
                                     <i class="fab fa-whatsapp me-2"></i>
