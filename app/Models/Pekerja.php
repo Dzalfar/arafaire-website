@@ -117,6 +117,11 @@ class Pekerja extends Model
         return $this->hasMany(Pemesanan::class, 'pekerja_id');
     }
 
+    public function documents()
+    {
+        return $this->hasMany(PekerjaDocument::class, 'pekerja_id')->latest();
+    }
+
     public function scopeTersedia($query)
     {
         return $query->whereIn('status', ['tersedia', 'dipesan']);

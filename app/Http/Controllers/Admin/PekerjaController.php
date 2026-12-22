@@ -165,8 +165,19 @@ class PekerjaController extends Controller
     {
         $pekerja = Pekerja::with(['lowongan', 'pemesanan'])->findOrFail($id);
         $this->authorizeWorkerAccess($pekerja);
+
+        $documents = [];
+        if (\Illuminate\Support\Facades\Schema::hasTable('pekerja_documents')) {
+            $documents = $pekerja->documents()->get();
+        }
+
+        $admin = auth()->guard('admin')->user();
+        $canManageDocuments = $admin && ($admin->isOwner() || $admin->isAdminBrunei());
+
         return Inertia::render('Pekerja/Show', [
             'data' => $pekerja,
+            'documents' => $documents,
+            'canManageDocuments' => $canManageDocuments,
         ]);
     }
 

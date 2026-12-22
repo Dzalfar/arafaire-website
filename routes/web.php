@@ -102,6 +102,11 @@ Route::prefix('admin')->namespace('Admin')->name('admin.')->group(function () {
             Route::post('/{id}/status', 'PekerjaController@updateStatus')->whereNumber('id')->name('status');
             Route::get('/{id}/pdf', 'PekerjaController@pdf')->whereNumber('id')->name('pdf');
             Route::get('/{id}/dokumen/{type}', 'PekerjaController@dokumen')->whereNumber('id')->name('dokumen');
+            Route::get('/{id}/documents/{docId}', 'PekerjaDocumentController@show')->whereNumber(['id', 'docId'])->name('documents.show');
+            Route::middleware('admin.role:owner,admin_brunei')->group(function () {
+                Route::post('/{id}/documents', 'PekerjaDocumentController@store')->whereNumber('id')->name('documents.store');
+                Route::delete('/{id}/documents/{docId}', 'PekerjaDocumentController@destroy')->whereNumber(['id', 'docId'])->name('documents.destroy');
+            });
             Route::delete('/{id}/delete', 'PekerjaController@destroy')->whereNumber('id')->name('delete');
         });
 
