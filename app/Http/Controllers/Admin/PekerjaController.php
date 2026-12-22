@@ -325,6 +325,7 @@ class PekerjaController extends Controller
         $pekerja->bahasa_mandarin_cakap = $request->bahasa_mandarin_cakap ?: '-';
 
         $pekerja->warna_kulit = $request->warna_kulit ?: 'Tanned';
+        $pekerja->skills = $request->filled('skills') ? trim((string) $request->skills) : null;
 
         $prefs = $request->work_preferences;
         if (is_string($prefs)) {

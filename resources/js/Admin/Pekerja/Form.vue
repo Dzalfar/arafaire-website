@@ -423,6 +423,15 @@
                                         </el-button>
                                     </div>
                                 </el-form-item>
+
+                                <el-form-item label="Additional Skills (Type directly — shown in PDF)" :error="errors.skills">
+                                    <el-input
+                                        v-model="form.skills"
+                                        type="textarea"
+                                        :rows="3"
+                                        placeholder="Type candidate skills (press Enter for new line), e.g. Haircut, Cooking, Elderly Care..."
+                                    />
+                                </el-form-item>
                             </el-col>
                         </el-row>
 
@@ -699,6 +708,7 @@ const form = ref({
     work_preferences: (props.workPreferenceOptions || []).some(o => o.name === 'General Housework')
         ? ['General Housework']
         : [],
+    skills: '',
     sim: [],
     pengalaman_kerja: [],
     expected_salary: '$450 PER MONTH',

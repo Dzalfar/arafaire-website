@@ -588,6 +588,12 @@
                                     <span class="val-text" style="font-size: 9px;">{{ $ep }}</span>
                                 </div>
                             @endforeach
+                            @if(!empty($data->skills))
+                                <div style="margin-top: 6px; padding-top: 5px; border-top: 1px dashed #9ab9b4;">
+                                    <div class="label-bold" style="margin-bottom: 2px;">ADDITIONAL SKILLS:</div>
+                                    <div class="val-text" style="font-size: 8.8px; line-height: 1.3; white-space: pre-line;">{{ $data->skills }}</div>
+                                </div>
+                            @endif
                         </td>
                     </tr>
                 </table>

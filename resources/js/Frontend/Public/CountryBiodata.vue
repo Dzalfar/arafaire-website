@@ -282,6 +282,15 @@
                                     <el-checkbox v-model="form.medical_check">Medical Check-up Completed</el-checkbox>
                                 </div>
                                 <div class="col-12">
+                                    <label class="form-label fw-semibold">Skills (Type directly — shown in PDF)</label>
+                                    <el-input
+                                        v-model="form.skills"
+                                        type="textarea"
+                                        :rows="3"
+                                        placeholder="Type your skills (press Enter for new line), e.g. Cooking, Housekeeping, Driving, Haircut..."
+                                    />
+                                </div>
+                                <div class="col-12">
                                     <div class="d-flex justify-content-between align-items-center mb-2">
                                         <label class="form-label fw-semibold mb-0">Work Experience History</label>
                                         <el-button size="small" type="primary" plain @click="addExperience">+ Add Experience</el-button>
@@ -370,6 +379,10 @@
                                         <div class="col-md-4"><strong>Education:</strong> {{ form.pendidikan_terakhir || '-' }}</div>
                                         <div class="col-md-4"><strong>Marital Status:</strong> {{ form.status_perkawinan || '-' }}</div>
                                         <div class="col-md-12"><strong>Phone/WA:</strong> {{ form.phone || '-' }} | <strong>Address:</strong> {{ form.alamat || '-' }}</div>
+                                        <div class="col-md-12" v-if="form.skills">
+                                            <strong>Skills:</strong>
+                                            <div style="white-space: pre-line;">{{ form.skills }}</div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -465,6 +478,7 @@ const initialForm = () => ({
     bahasa_mandarin_cakap: '-',
     kerja_terakhir: '',
     medical_check: false,
+    skills: '',
     pengalaman_kerja: [],
     no_paspor: '',
     tempat_keluar_paspor: '',

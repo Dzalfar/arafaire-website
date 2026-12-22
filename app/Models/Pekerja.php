@@ -61,6 +61,7 @@ class Pekerja extends Model
         'bahasa_mandarin_cakap',
         'warna_kulit',
         'work_preferences',
+        'skills',
         'sim',
         'expected_salary',
         'total_deduction',
