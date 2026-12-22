@@ -90,7 +90,7 @@ class PekerjaController extends Controller
 
     public function create()
     {
-        $lowonganList = Lowongan::where('status', 'buka')->orderBy('posisi', 'asc')->get();
+        $lowonganList = Lowongan::orderBy('posisi', 'asc')->get();
         $defaultKode = $this->generateUniqueKodePekerja();
 
         return Inertia::render('Pekerja/Form', [

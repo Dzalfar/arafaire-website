@@ -39,8 +39,7 @@ class CountryBiodataController extends Controller
                 ],
                 'expires_at' => $link->expires_at,
             ],
-            'lowonganList' => Lowongan::where('status', 'buka')
-                ->orderBy('posisi')
+            'lowonganList' => Lowongan::orderBy('posisi')
                 ->get(['id', 'posisi']),
         ]);
     }

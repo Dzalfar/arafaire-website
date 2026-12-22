@@ -504,6 +504,10 @@ onMounted(() => {
             }
         } catch {}
     }
+    const validIds = (props.lowonganList || []).map((l) => l.id);
+    if (!validIds.includes(form.value.lowongan_id)) {
+        form.value.lowongan_id = props.lowonganList?.[0]?.id || '';
+    }
 });
 
 watch(form, (val) => {

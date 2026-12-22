@@ -32,9 +32,14 @@
                     <div class="block-content p-4">
                         <el-row :gutter="20">
                             <el-col :md="6">
-                                <el-form-item label="Job Category (Shown on User Web)" :error="errors?.lowongan_id" required>
+                                <el-form-item label="Job Category" :error="errors?.lowongan_id" required>
                                     <el-select v-model="form.lowongan_id" placeholder="Select Job (e.g. ART, Waiters)" class="w-100" size="large">
-                                        <el-option v-for="job in lowonganList" :key="job.id" :label="job.posisi" :value="job.id" />
+                                        <el-option
+                                            v-for="job in lowonganList"
+                                            :key="job.id"
+                                            :label="job.status === 'tutup' ? `${job.posisi} (Hidden on Web)` : job.posisi"
+                                            :value="job.id"
+                                        />
                                     </el-select>
                                 </el-form-item>
                             </el-col>

@@ -85,7 +85,10 @@ class PortalController extends Controller
         return Inertia::render('Portal/Index', [
             'pekerja' => $pekerja,
             'countries' => Country::where('is_active', true)->orderBy('name')->get(['id', 'name', 'iso_code']),
-            'lowonganList' => Lowongan::where('status', 'buka')->orderBy('posisi')->get(['id', 'posisi']),
+            'lowonganList' => Lowongan::where('status', 'buka')
+                ->orWhereHas('pekerjaTersedia')
+                ->orderBy('posisi')
+                ->get(['id', 'posisi']),
             'selections' => $account->selections,
             'account' => [
                 'username' => $user->username,
