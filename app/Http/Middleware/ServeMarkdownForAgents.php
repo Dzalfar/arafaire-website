@@ -11,7 +11,12 @@ class ServeMarkdownForAgents
 {
     public function handle(Request $request, Closure $next)
     {
-        if (!$request->isMethod('GET') && !$request->isMethod('HEAD')) {
+        if (
+            (!$request->isMethod('GET') && !$request->isMethod('HEAD')) ||
+            $request->is('admin*') ||
+            $request->is('portal*') ||
+            $request->is('biodata*')
+        ) {
             return $next($request);
         }
 

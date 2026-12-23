@@ -19,8 +19,9 @@
   
 <script>
 //   import { ElConfigProvider } from 'element-plus';
-import { onMounted, onUnmounted } from 'vue';
-import { router } from '@inertiajs/vue3';
+import { onMounted, onUnmounted, watch } from 'vue';
+import { router, usePage } from '@inertiajs/vue3';
+import { ElMessage } from 'element-plus';
 import en from 'element-plus/dist/locale/en.mjs'
 import BaseHeader from './BaseHeader.vue';
 import BaseSidebar from './BaseSidebar.vue';
@@ -37,15 +38,32 @@ export default {
         }
     },
     setup() {
+        const page = usePage();
         let pollTimer = null;
+
+        watch(
+            () => page.props.flash?.error,
+            (msg) => {
+                if (msg) ElMessage.error(msg);
+            },
+            { immediate: true }
+        );
+
         onMounted(() => {
             pollTimer = setInterval(() => {
+                if (document.visibilityState !== 'visible') {
+                    return;
+                }
                 router.reload({
                     only: ['menu', 'new_enquiries_count'],
                     preserveScroll: true,
                     preserveState: true,
+                    onInvalid: (event) => {
+                        event.preventDefault();
+                    },
+                    onError: () => {},
                 });
-            }, 30000);
+            }, 60000);
         });
         onUnmounted(() => {
             if (pollTimer) clearInterval(pollTimer);

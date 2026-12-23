@@ -5,7 +5,10 @@
             <!-- Side Header -->
             <div class="d-flex justify-content-center p-3 border-bottom">
                 <!-- Logo -->
-                <Link :href="route('admin.dashboard')" class="text-decoration-none d-flex align-items-center justify-content-center w-100">
+                <Link
+                    :href="$page.props.user?.level === 'admin_indonesia' ? route('admin.pekerja.index') : route('admin.dashboard')"
+                    class="text-decoration-none d-flex align-items-center justify-content-center w-100"
+                >
                     <img src="/images/logo/logo-arafaire.png" alt="Arafaire Employment Agency" class="w-100" style="max-height: 52px; object-fit: contain;" />
                 </Link>
                 <!-- END Logo -->
