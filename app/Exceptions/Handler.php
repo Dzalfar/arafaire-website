@@ -47,4 +47,35 @@ class Handler extends ExceptionHandler
             //
         });
     }
+
+    public function render($request, Throwable $e)
+    {
+        $response = parent::render($request, $e);
+        $status = $response->getStatusCode();
+
+        if ($request->header('X-Inertia')) {
+            if ($status === 419) {
+                return back()->with('error', 'Your session expired. Please try again.');
+            }
+
+            if ($request->is('admin*') && in_array($status, [403, 404], true)) {
+                $admin = auth()->guard('admin')->user();
+                if (!$admin) {
+                    return redirect()->route('admin.login');
+                }
+
+                $targetRoute = $admin->isAdminIndonesia()
+                    ? 'admin.pekerja.index'
+                    : ($request->is('admin/pekerja/*') ? 'admin.pekerja.index' : 'admin.dashboard');
+
+                $message = $status === 403
+                    ? 'You do not have permission to access that page.'
+                    : 'Data or page not found (it may have been removed or updated by another admin).';
+
+                return redirect()->route($targetRoute)->with('error', $message);
+            }
+        }
+
+        return $response;
+    }
 }

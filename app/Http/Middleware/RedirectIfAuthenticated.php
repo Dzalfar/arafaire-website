@@ -23,10 +23,14 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
-                if($guard == "admin"){
+                if ($guard == "admin") {
+                    $admin = Auth::guard('admin')->user();
+                    if ($admin && method_exists($admin, 'isAdminIndonesia') && $admin->isAdminIndonesia()) {
+                        return redirect()->route('admin.pekerja.create');
+                    }
                     return redirect()->route('admin.dashboard');
-                }else if($guard == "web"){
-                    return redirect()->route('user.dashboard');
+                } elseif ($guard == "web") {
+                    return redirect()->route('portal.index');
                 }
             }
         }

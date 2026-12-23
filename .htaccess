@@ -4,6 +4,11 @@
     # Blokir akses langsung ke file sensitif
     RewriteRule ^(\.env|\.git|composer\.(json|lock)|artisan|package(-lock)?\.json|phpunit\.xml) - [F,L,NC]
 
+    # Hapus trailing slash sebelum diteruskan ke public/ agar tidak bocor /public/...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} ^(.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
     # Arahkan semua request ke folder public/
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
