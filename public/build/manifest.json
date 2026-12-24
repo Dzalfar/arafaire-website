@@ -426,7 +426,7 @@
     "src": "resources/fonts/simple-line-icons/Simple-Line-Icons.woff2"
   },
   "resources/js/Admin/Auth/Login.vue": {
-    "file": "assets/Login-BGsadjmq.js",
+    "file": "assets/Login-CrEwJSGl.js",
     "name": "Login",
     "src": "resources/js/Admin/Auth/Login.vue",
     "isDynamicEntry": true,
@@ -451,7 +451,7 @@
     ]
   },
   "resources/js/Admin/BiodataLink/Index.vue": {
-    "file": "assets/Index-DYBwDuqE.js",
+    "file": "assets/Index-fWZZcLtS.js",
     "name": "Index",
     "src": "resources/js/Admin/BiodataLink/Index.vue",
     "isDynamicEntry": true,
@@ -1284,7 +1284,7 @@
     ]
   },
   "resources/js/admin.js": {
-    "file": "assets/admin-D1tkp3g3.js",
+    "file": "assets/admin-2SXIBGQi.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true,

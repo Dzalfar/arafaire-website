@@ -27,20 +27,29 @@ class BiodataLinkController extends Controller
 
     public function storeCountry(Request $request)
     {
+        $request->merge([
+            'name' => trim((string) $request->input('name')),
+            'iso_code' => strtoupper(trim((string) $request->input('iso_code'))),
+        ]);
+
         $data = $request->validate([
             'name' => 'required|string|max:100',
             'iso_code' => 'required|string|max:10|unique:countries,iso_code',
+        ], [
+            'name.required' => 'Country name is required.',
+            'iso_code.required' => 'ISO code is required.',
+            'iso_code.unique' => 'This country ISO code already exists.',
         ]);
 
         $country = Country::create([
             'name' => $data['name'],
-            'iso_code' => strtoupper($data['iso_code']),
+            'iso_code' => $data['iso_code'],
             'is_active' => true,
         ]);
 
         ActivityLog::record('country.created', Country::class, $country->id, ['name' => $country->name]);
 
-        return back()->with('success', 'Country added successfully.');
+        return redirect()->route('admin.biodata-links.index')->with('success', 'Country added successfully.');
     }
 
     public function store(Request $request)
@@ -48,6 +57,8 @@ class BiodataLinkController extends Controller
         $data = $request->validate([
             'country_id' => 'required|exists:countries,id',
             'expires_at' => 'nullable|date',
+        ], [
+            'country_id.required' => 'Please select a country.',
         ]);
 
         $link = BiodataLink::create([
@@ -62,7 +73,7 @@ class BiodataLinkController extends Controller
             'country_id' => $link->country_id,
         ]);
 
-        return back()->with('success', 'Country biodata link created successfully.');
+        return redirect()->route('admin.biodata-links.index')->with('success', 'Country biodata link created successfully.');
     }
 
     public function toggle($id)
@@ -74,7 +85,7 @@ class BiodataLinkController extends Controller
             'is_active' => $link->is_active,
         ]);
 
-        return back()->with('success', 'Link status updated successfully.');
+        return redirect()->route('admin.biodata-links.index')->with('success', 'Link status updated successfully.');
     }
 
     public function regenerate($id)
@@ -87,7 +98,7 @@ class BiodataLinkController extends Controller
 
         ActivityLog::record('biodata_link.regenerated', BiodataLink::class, $link->id);
 
-        return back()->with('success', 'New token generated successfully (old link deactivated).');
+        return redirect()->route('admin.biodata-links.index')->with('success', 'New token generated successfully (old link deactivated).');
     }
 
     public function destroy($id)
@@ -96,6 +107,6 @@ class BiodataLinkController extends Controller
         ActivityLog::record('biodata_link.deleted', BiodataLink::class, $link->id);
         $link->delete();
 
-        return back()->with('success', 'Link deleted successfully.');
+        return redirect()->route('admin.biodata-links.index')->with('success', 'Link deleted successfully.');
     }
 }

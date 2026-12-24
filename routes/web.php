@@ -45,6 +45,13 @@ Route::get('/llms.txt', 'AgentReadinessController@llmsTxt')->name('llms.txt');
 Route::get('/.well-known/mcp/server-card.json', 'AgentReadinessController@mcpServerCard')->name('mcp.server-card');
 
 // Country Biodata Public Wizard (PRD Tahap 5)
+Route::get('/biodata', function () {
+    return Inertia::render('Public/CountryBiodata', [
+        'invalid' => true,
+        'link' => null,
+        'lowonganList' => [],
+    ]);
+})->name('biodata.public.invalid');
 Route::get('/biodata/{token}', 'CountryBiodataController@show')->name('biodata.public.show');
 Route::post('/biodata/{token}', 'CountryBiodataController@store')->middleware('throttle:10,1')->name('biodata.public.store');
 Route::get('/biodata/{token}/pdf/{pekerja}', 'CountryBiodataController@downloadPdf')->middleware('signed')->name('biodata.public.pdf');
@@ -194,9 +201,9 @@ Route::prefix('admin')->namespace('Admin')->name('admin.')->group(function () {
                 Route::get('/', 'BiodataLinkController@index')->name('index');
                 Route::post('/country', 'BiodataLinkController@storeCountry')->name('country');
                 Route::post('/store', 'BiodataLinkController@store')->name('store');
-                Route::post('/{id}/toggle', 'BiodataLinkController@toggle')->name('toggle');
-                Route::post('/{id}/regenerate', 'BiodataLinkController@regenerate')->name('regenerate');
-                Route::delete('/{id}/delete', 'BiodataLinkController@destroy')->name('delete');
+                Route::post('/{id}/toggle', 'BiodataLinkController@toggle')->whereNumber('id')->name('toggle');
+                Route::post('/{id}/regenerate', 'BiodataLinkController@regenerate')->whereNumber('id')->name('regenerate');
+                Route::delete('/{id}/delete', 'BiodataLinkController@destroy')->whereNumber('id')->name('delete');
             });
         });
     });

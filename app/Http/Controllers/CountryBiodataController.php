@@ -53,12 +53,12 @@ class CountryBiodataController extends Controller
             ], 422);
         }
 
-        $link = BiodataLink::with('country')->where('token', $token)->firstOrFail();
+        $link = BiodataLink::with('country')->where('token', $token)->first();
 
-        if (!$link->isValid() || !$link->country) {
+        if (!$link || !$link->isValid() || !$link->country) {
             return response()->json([
                 'success' => false,
-                'message' => 'This biodata link is inactive or has expired.',
+                'message' => 'This biodata link is invalid, inactive, or has expired.',
             ], 403);
         }
 

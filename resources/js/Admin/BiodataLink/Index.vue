@@ -26,13 +26,22 @@
                                 <span class="badge bg-secondary ms-2">{{ scope.row.country?.iso_code }}</span>
                             </template>
                         </el-table-column>
-                        <el-table-column label="Biodata Page Link" min-width="320">
+                        <el-table-column label="Biodata Page Link" min-width="340">
                             <template #default="scope">
                                 <div class="d-flex align-items-center gap-2">
-                                    <code class="text-primary small text-truncate" style="max-width: 260px;">{{ fullUrl(scope.row.token) }}</code>
+                                    <code class="text-primary small text-truncate" style="max-width: 220px;">{{ fullUrl(scope.row.token) }}</code>
                                     <el-button size="small" @click="copyUrl(scope.row.token)">
                                         <i class="fa fa-copy me-1"></i> Copy
                                     </el-button>
+                                    <a
+                                        :href="fullUrl(scope.row.token)"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn btn-sm btn-outline-primary"
+                                        title="Open Biodata Link"
+                                    >
+                                        <i class="fa fa-external-link-alt"></i>
+                                    </a>
                                 </div>
                             </template>
                         </el-table-column>
@@ -65,7 +74,7 @@
 
             <!-- Modal Create Link -->
             <el-dialog v-model="showLinkModal" title="Create Country Biodata Link" width="440px">
-                <el-form label-position="top">
+                <el-form label-position="top" @submit.prevent="createLink">
                     <el-form-item label="Select Country" required>
                         <el-select v-model="linkForm.country_id" placeholder="Select country..." class="w-100">
                             <el-option v-for="c in countries" :key="c.id" :label="`${c.name} (${c.iso_code})`" :value="c.id" />
@@ -75,15 +84,15 @@
                         <el-input type="date" v-model="linkForm.expires_at" />
                     </el-form-item>
                     <div class="text-end">
-                        <el-button @click="showLinkModal = false">Cancel</el-button>
-                        <el-button type="primary" @click="createLink">Create Link</el-button>
+                        <el-button @click="showLinkModal = false" :disabled="savingLink">Cancel</el-button>
+                        <el-button type="primary" native-type="submit" :loading="savingLink">Create Link</el-button>
                     </div>
                 </el-form>
             </el-dialog>
 
             <!-- Modal Add Country -->
             <el-dialog v-model="showCountryModal" title="Add New Country" width="420px">
-                <el-form label-position="top">
+                <el-form label-position="top" @submit.prevent="createCountry">
                     <el-form-item label="Country Name" required>
                         <el-input v-model="countryForm.name" placeholder="e.g. Philippines" />
                     </el-form-item>
@@ -91,8 +100,8 @@
                         <el-input v-model="countryForm.iso_code" placeholder="e.g. PH" maxlength="5" />
                     </el-form-item>
                     <div class="text-end">
-                        <el-button @click="showCountryModal = false">Cancel</el-button>
-                        <el-button type="primary" @click="createCountry">Save Country</el-button>
+                        <el-button @click="showCountryModal = false" :disabled="savingCountry">Cancel</el-button>
+                        <el-button type="primary" native-type="submit" :loading="savingCountry">Save Country</el-button>
                     </div>
                 </el-form>
             </el-dialog>
@@ -112,47 +121,91 @@ defineProps({
 
 const showLinkModal = ref(false);
 const showCountryModal = ref(false);
+const savingLink = ref(false);
+const savingCountry = ref(false);
 const linkForm = ref({ country_id: '', expires_at: '' });
 const countryForm = ref({ name: '', iso_code: '' });
 
 const fullUrl = (token) => `${window.location.origin}/biodata/${token}`;
 
 const copyUrl = async (token) => {
-    await navigator.clipboard.writeText(fullUrl(token));
-    ElMessage.success('Link copied to clipboard!');
+    const url = fullUrl(token);
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(url);
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = url;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+        ElMessage.success('Link copied to clipboard!');
+    } catch {
+        ElMessage.info(`Please copy manually: ${url}`);
+    }
 };
 
 const createLink = () => {
+    if (!linkForm.value.country_id) {
+        ElMessage.warning('Please select a country first.');
+        return;
+    }
+    savingLink.value = true;
     router.post(route('admin.biodata-links.store'), linkForm.value, {
         onSuccess: () => {
             showLinkModal.value = false;
             linkForm.value = { country_id: '', expires_at: '' };
             ElMessage.success('Country link created successfully!');
         },
+        onError: (errors) => {
+            const msg = Object.values(errors || {})[0] || 'Failed to create country link.';
+            ElMessage.error(msg);
+        },
+        onFinish: () => {
+            savingLink.value = false;
+        },
     });
 };
 
 const createCountry = () => {
+    if (!countryForm.value.name.trim() || !countryForm.value.iso_code.trim()) {
+        ElMessage.warning('Please fill in Country Name and ISO Code.');
+        return;
+    }
+    savingCountry.value = true;
     router.post(route('admin.biodata-links.country'), countryForm.value, {
         onSuccess: () => {
             showCountryModal.value = false;
             countryForm.value = { name: '', iso_code: '' };
             ElMessage.success('Country added successfully!');
         },
+        onError: (errors) => {
+            const msg = Object.values(errors || {})[0] || 'Failed to add country.';
+            ElMessage.error(msg);
+        },
+        onFinish: () => {
+            savingCountry.value = false;
+        },
     });
 };
 
 const toggleLink = (id) => {
     router.post(route('admin.biodata-links.toggle', id), {}, {
-        onSuccess: () => ElMessage.success('Status link diperbarui.'),
+        onSuccess: () => ElMessage.success('Link status updated.'),
+        onError: () => ElMessage.error('Failed to update link status.'),
     });
 };
 
 const regenerateLink = (id) => {
-    ElMessageBox.confirm('Link lama tidak akan bisa dipakai lagi. Lanjutkan?', 'Regenerate Token', { type: 'warning' })
+    ElMessageBox.confirm('Old link will stop working. Continue?', 'Regenerate Token', { type: 'warning' })
         .then(() => {
             router.post(route('admin.biodata-links.regenerate', id), {}, {
                 onSuccess: () => ElMessage.success('New token generated successfully!'),
+                onError: () => ElMessage.error('Failed to regenerate token.'),
             });
         }).catch(() => {});
 };
@@ -162,6 +215,7 @@ const deleteLink = (id) => {
         .then(() => {
             router.delete(route('admin.biodata-links.delete', id), {
                 onSuccess: () => ElMessage.success('Link deleted.'),
+                onError: () => ElMessage.error('Failed to delete link.'),
             });
         }).catch(() => {});
 };
