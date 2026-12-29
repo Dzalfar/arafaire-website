@@ -16,6 +16,16 @@
         @if($isPrivateRoute)
             <meta name="robots" content="noindex, nofollow">
         @else
+            <meta property="og:type" content="website">
+            <meta property="og:site_name" content="{{ \App\Support\SiteMetadata::ORG_NAME }}">
+            <meta property="og:title" content="{{ $siteMeta['title'] }}">
+            <meta property="og:description" content="{{ $siteMeta['description'] }}">
+            <meta property="og:url" content="{{ $siteMeta['canonical'] }}">
+            <meta property="og:image" content="{{ \App\Support\SiteMetadata::BASE_URL }}/images/logo/logo-arafaire.png">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="{{ $siteMeta['title'] }}">
+            <meta name="twitter:description" content="{{ $siteMeta['description'] }}">
+            <meta name="twitter:image" content="{{ \App\Support\SiteMetadata::BASE_URL }}/images/logo/logo-arafaire.png">
             <script type="application/ld+json">{!! json_encode($siteJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
         @endif
 
@@ -24,9 +34,10 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
         
-        <link rel="shortcut icon" href="/images/favicons/favicon.png?v=2">
-        <link rel="icon" type="image/png" sizes="192x192" href="/images/favicons/favicon-192x192.png?v=2">
-        <link rel="apple-touch-icon" sizes="180x180" href="/images/favicons/apple-touch-icon-180x180.png?v=2">
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="icon" type="image/png" sizes="48x48" href="/images/favicons/favicon-48x48.png">
+        <link rel="icon" type="image/png" sizes="192x192" href="/images/favicons/favicon-192x192.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="/images/favicons/apple-touch-icon-180x180.png">
         <!-- Scripts -->
         @if(Request::segment(1) == 'admin')
             @vite(['resources/js/admin.js','resources/styles/app.scss'])
