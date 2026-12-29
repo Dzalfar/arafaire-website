@@ -851,7 +851,7 @@ const saveEditPref = async (opt) => {
     }
     prefSaving.value = true;
     try {
-        const res = await axios.put(route('admin.work-preferences.update', opt.id), { name });
+        const res = await axios.post(route('admin.work-preferences.update', opt.id), { name, _method: 'PUT' });
         workPrefOptions.value = res.data.list || [];
         const oldName = res.data.old_name;
         if (oldName && Array.isArray(form.value.work_preferences)) {
@@ -886,7 +886,7 @@ const deletePref = async (opt) => {
 
     prefSaving.value = true;
     try {
-        const res = await axios.delete(route('admin.work-preferences.delete', opt.id));
+        const res = await axios.post(route('admin.work-preferences.delete', opt.id), { _method: 'DELETE' });
         workPrefOptions.value = res.data.list || [];
         if (Array.isArray(form.value.work_preferences)) {
             form.value.work_preferences = form.value.work_preferences.filter(p => p !== opt.name);

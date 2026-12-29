@@ -179,8 +179,9 @@ const toggleAccount = (acc) => {
 const deleteAccount = (acc) => {
     ElMessageBox.confirm(`Permanently delete account ${acc.user?.username}?`, 'Delete Account', { type: 'warning' })
         .then(() => {
-            router.delete(route('admin.client-accounts.delete', acc.id), {
+            router.post(route('admin.client-accounts.delete', acc.id), { _method: 'delete' }, {
                 onSuccess: () => ElMessage.success('Account deleted.'),
+                onError: () => ElMessage.error('Failed to delete account.'),
             });
         }).catch(() => {});
 };

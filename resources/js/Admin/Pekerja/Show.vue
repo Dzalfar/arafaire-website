@@ -450,7 +450,7 @@ const deleteDocument = (docId, label) => {
         cancelButtonText: 'Cancel',
     }).then(async () => {
         try {
-            await axios.delete(route('admin.pekerja.documents.destroy', { id: props.data.id, docId }));
+            await axios.post(route('admin.pekerja.documents.destroy', { id: props.data.id, docId }), { _method: 'DELETE' });
             docList.value = docList.value.filter((d) => d.id !== docId);
             ElMessage.success('Document deleted.');
         } catch (err) {

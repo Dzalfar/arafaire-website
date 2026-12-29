@@ -40,6 +40,6 @@ class WaSettingController extends Controller
             'account_valid_days' => $setting->account_valid_days,
         ]);
 
-        return back()->with('success', 'WhatsApp settings updated successfully!');
+        return redirect()->route('admin.wa-setting.edit')->with('success', 'WhatsApp settings updated successfully!');
     }
 }

@@ -141,7 +141,7 @@ export default {
 
             this.deleting = true;
             try {
-                const res = await axios.delete(this.route('admin.staff.delete', { id: this.value.id }));
+                const res = await axios.post(this.route('admin.staff.delete', { id: this.value.id }), { _method: 'DELETE' });
                 if (res.data?.failed) {
                     ElMessage.error(res.data.errors || 'Failed to delete staff account.');
                     return;

@@ -131,7 +131,7 @@ class EnquiryController extends Controller
             ];
         });
 
-        return redirect()->back()
+        return redirect()->route('admin.enquiries.index')
             ->with('success', 'Client account created successfully.')
             ->with('generated_credentials', $result);
     }
@@ -144,7 +144,7 @@ class EnquiryController extends Controller
             'handled_by' => auth()->guard('admin')->id(),
         ]);
 
-        return redirect()->back()->with('success', 'Enquiry marked as cancelled.');
+        return redirect()->route('admin.enquiries.index')->with('success', 'Enquiry marked as cancelled.');
     }
 
     public function destroy($id)
@@ -152,6 +152,6 @@ class EnquiryController extends Controller
         $enquiry = ClientEnquiry::findOrFail($id);
         $enquiry->delete();
 
-        return redirect()->back()->with('success', 'Enquiry deleted successfully.');
+        return redirect()->route('admin.enquiries.index')->with('success', 'Enquiry deleted successfully.');
     }
 }

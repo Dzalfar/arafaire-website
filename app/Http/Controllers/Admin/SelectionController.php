@@ -56,7 +56,7 @@ class SelectionController extends Controller
         $selection = WorkerSelection::with(['clientAccount.user', 'pekerja'])->findOrFail($id);
 
         if (in_array($selection->status, ['processed', 'cancelled'], true)) {
-            return redirect()->back()->with('error', 'Cannot schedule an interview for a processed or cancelled selection.');
+            return redirect()->route('admin.selections.index')->with('error', 'Cannot schedule an interview for a processed or cancelled selection.');
         }
 
         $validated = $request->validate([
@@ -90,7 +90,7 @@ class SelectionController extends Controller
             ],
         ]);
 
-        return redirect()->back()->with('success', 'Interview schedule confirmed for ' . ($selection->pekerja?->nama ?? 'candidate') . '.');
+        return redirect()->route('admin.selections.index')->with('success', 'Interview schedule confirmed for ' . ($selection->pekerja?->nama ?? 'candidate') . '.');
     }
 
     public function approve($id)
@@ -176,7 +176,7 @@ class SelectionController extends Controller
             ];
         });
 
-        return redirect()->back()->with($result['status'], $result['message']);
+        return redirect()->route('admin.selections.index')->with($result['status'], $result['message']);
     }
 
     public function cancel($id)
@@ -184,7 +184,7 @@ class SelectionController extends Controller
         $selection = WorkerSelection::with(['clientAccount.enquiry', 'pekerja'])->findOrFail($id);
 
         if ($selection->status === 'cancelled') {
-            return redirect()->back()->with('info', 'This selection is already cancelled.');
+            return redirect()->route('admin.selections.index')->with('info', 'This selection is already cancelled.');
         }
 
         $wasProcessed = $selection->status === 'processed';
@@ -238,6 +238,6 @@ class SelectionController extends Controller
             ? 'Placement cancelled! The candidate is now Available again and visible on the Client Portal.'
             : 'Selection cancelled. The candidate remains Available on the Client Portal.';
 
-        return redirect()->back()->with('success', $msg);
+        return redirect()->route('admin.selections.index')->with('success', $msg);
     }
 }

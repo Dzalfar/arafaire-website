@@ -87,7 +87,7 @@ const deleteStaff = async (row) => {
     }
 
     try {
-        const res = await axios.delete(route('admin.staff.delete', { id: row.id }));
+        const res = await axios.post(route('admin.staff.delete', { id: row.id }), { _method: 'DELETE' });
         if (res.data?.failed) {
             ElMessage.error(res.data.errors || 'Failed to delete staff account.');
             return;

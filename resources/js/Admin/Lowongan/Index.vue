@@ -163,10 +163,13 @@ const hapus = (id) => {
         cancelButtonText: 'Cancel',
         type: 'warning',
     }).then(() => {
-        router.delete(route('admin.lowongan.delete', { id: id }), {
+        router.post(route('admin.lowongan.delete', { id: id }), { _method: 'delete' }, {
             onSuccess: () => {
                 fetchData(1);
                 ElMessage.success('Job deleted successfully!');
+            },
+            onError: () => {
+                ElMessage.error('Failed to delete job.');
             },
         });
     }).catch(() => {});

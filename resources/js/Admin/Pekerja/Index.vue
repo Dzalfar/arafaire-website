@@ -251,14 +251,24 @@ const saveStatus = async () => {
     }
 };
 
-const hapus = (id) => {
-    ElMessageBox.confirm('Are you sure you want to delete this worker biodata?', 'Confirmation', {
-        type: 'warning'
-    }).then(async () => {
-        await axios.delete(route('admin.pekerja.delete', id));
+const hapus = async (id) => {
+    try {
+        await ElMessageBox.confirm('Are you sure you want to delete this worker biodata?', 'Confirmation', {
+            type: 'warning',
+            confirmButtonText: 'Yes, Delete',
+            cancelButtonText: 'Cancel',
+        });
+    } catch {
+        return;
+    }
+
+    try {
+        await axios.post(route('admin.pekerja.delete', id), { _method: 'DELETE' });
         ElMessage.success('Data deleted successfully!');
         fetchData(page.value);
-    }).catch(() => {});
+    } catch (err) {
+        ElMessage.error(err?.response?.data?.message || 'Failed to delete worker biodata.');
+    }
 };
 
 onMounted(() => {

@@ -291,8 +291,9 @@ const cancelEnquiry = (item) => {
 const deleteEnquiry = (item) => {
     ElMessageBox.confirm(`Delete enquiry from "${item.name}"?`, 'Delete Enquiry', { type: 'warning' })
         .then(() => {
-            router.delete(route('admin.enquiries.delete', item.id), {
+            router.post(route('admin.enquiries.delete', item.id), { _method: 'delete' }, {
                 onSuccess: () => ElMessage.success('Enquiry deleted.'),
+                onError: () => ElMessage.error('Failed to delete enquiry.'),
             });
         }).catch(() => {});
 };

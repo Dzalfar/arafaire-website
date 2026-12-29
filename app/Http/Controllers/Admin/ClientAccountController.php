@@ -66,7 +66,7 @@ class ClientAccountController extends Controller
             $msg = 'Client account disabled.';
         }
 
-        return redirect()->back()->with('success', $msg);
+        return redirect()->route('admin.client-accounts.index')->with('success', $msg);
     }
 
     public function resetPassword($id)
@@ -75,7 +75,7 @@ class ClientAccountController extends Controller
         $user = $account->user;
 
         if (!$user) {
-            return redirect()->back()->with('error', 'Associated user not found.');
+            return redirect()->route('admin.client-accounts.index')->with('error', 'Associated user not found.');
         }
 
         $plainPassword = Str::random(10);
@@ -104,7 +104,7 @@ class ClientAccountController extends Controller
             )
             : null;
 
-        return redirect()->back()
+        return redirect()->route('admin.client-accounts.index')
             ->with('success', 'Client account password reset successfully.')
             ->with('generated_credentials', [
                 'client_name' => $user->nama,
@@ -129,6 +129,6 @@ class ClientAccountController extends Controller
             }
         });
 
-        return redirect()->back()->with('success', 'Client account deleted successfully.');
+        return redirect()->route('admin.client-accounts.index')->with('success', 'Client account deleted successfully.');
     }
 }

@@ -81,14 +81,17 @@ export default {
                 type: 'warning',
             })
             .then(() => {
-                this.$inertia.delete(this.route('admin.staff.delete', {id : id}), {
+                this.$inertia.post(this.route('admin.staff.delete', { id: id }), { _method: 'delete' }, {
                     preserveScroll: true,
                     onSuccess: () => {
-                        this.fetchData();
                         ElMessage({
                             type: 'success',
                             message: 'Data deleted successfully!',
                         });
+                        this.$inertia.visit(this.route('admin.staff.index'));
+                    },
+                    onError: () => {
+                        ElMessage.error('Failed to delete staff account.');
                     },
                 });
             });

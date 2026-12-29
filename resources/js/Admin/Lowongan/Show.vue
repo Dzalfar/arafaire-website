@@ -90,14 +90,16 @@ export default {
                 type: 'warning',
             })
             .then(() => {
-                this.$inertia.delete(this.route('admin.lowongan.delete', {id : id}), {
+                this.$inertia.post(this.route('admin.lowongan.delete', { id: id }), { _method: 'delete' }, {
                     preserveScroll: true,
                     onSuccess: () => {
-                        this.fetchData();
                         ElMessage({
                             type: 'success',
                             message: 'Data deleted successfully!',
                         });
+                    },
+                    onError: () => {
+                        ElMessage.error('Failed to delete job.');
                     },
                 });
             });

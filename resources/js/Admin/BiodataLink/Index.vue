@@ -213,7 +213,7 @@ const regenerateLink = (id) => {
 const deleteLink = (id) => {
     ElMessageBox.confirm('Delete this country biodata link?', 'Confirmation', { type: 'warning' })
         .then(() => {
-            router.delete(route('admin.biodata-links.delete', id), {
+            router.post(route('admin.biodata-links.delete', id), { _method: 'delete' }, {
                 onSuccess: () => ElMessage.success('Link deleted.'),
                 onError: () => ElMessage.error('Failed to delete link.'),
             });
