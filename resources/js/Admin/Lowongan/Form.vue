@@ -136,20 +136,7 @@ export default {
                     ElMessage.error(msg);
                 },
                 onSuccess: () => {
-                    return this.$swal.fire({
-                        icon: 'success',
-                        title: 'Success',
-                        text: `Job saved successfully!`,
-                        showCancelButton: true,
-                        confirmButtonText: 'Add Another',
-                        cancelButtonText: 'Back',
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            this.$inertia.visit(this.route("admin.lowongan.create"));
-                        } else {
-                            this.$inertia.visit(this.route("admin.lowongan.index"));
-                        }
-                    });
+                    ElMessage.success('Job saved successfully!');
                 },
             });
         }

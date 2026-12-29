@@ -103,7 +103,12 @@ class LaporanController extends Controller
         ];
 
         if ($periode === 'harian') {
-            return 'Harian: ' . Carbon::parse($tanggal)->format('d/m/Y');
+            try {
+                $parsed = !empty($tanggal) ? Carbon::parse($tanggal) : now();
+            } catch (\Throwable $e) {
+                $parsed = now();
+            }
+            return 'Harian: ' . $parsed->format('d/m/Y');
         } elseif ($periode === 'bulanan') {
             return 'Bulanan: ' . ($namaBulan[$bulan] ?? $bulan) . ' ' . $tahun;
         } elseif ($periode === 'tahunan') {

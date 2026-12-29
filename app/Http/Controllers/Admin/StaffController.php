@@ -56,7 +56,7 @@ class StaffController extends Controller
             $data->nama = $request->nama;
             $data->email = $request->email;
             $data->username = $request->username;
-            $data->no_wa = $request->no_wa ?: '6281234567890';
+            $data->no_wa = $request->filled('no_wa') ? trim((string) $request->no_wa) : null;
             $data->level = $request->level ?: 'admin_brunei';
             $data->password = Hash::make($request->password);
             $data->save();
@@ -108,7 +108,7 @@ class StaffController extends Controller
             $data->nama = $request->nama;
             $data->email = $request->email;
             $data->username = $request->username;
-            $data->no_wa = $request->no_wa ?: '6281234567890';
+            $data->no_wa = $request->filled('no_wa') ? trim((string) $request->no_wa) : null;
             $data->level = $request->level ?: $data->level;
             if (!empty($request->password)) {
                 $data->password = Hash::make($request->password);

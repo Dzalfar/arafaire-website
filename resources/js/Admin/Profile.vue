@@ -83,14 +83,12 @@ export default {
                 onFinish:() => {
                     this.loading = false;
                 },
+                onError: (errors) => {
+                    const msg = Object.values(errors || {})[0] || 'Failed to update profile.';
+                    ElMessage.error(msg);
+                },
                 onSuccess: () => {
-                    return this.$swal.fire({
-                        icon: 'success',
-                        title: 'Success',
-                        text: `Profile updated successfully!`,
-                        showCancelButton: false,
-                        showConfirmButton: false,
-                    });
+                    ElMessage.success('Profile updated successfully!');
                 },
             });
         }
