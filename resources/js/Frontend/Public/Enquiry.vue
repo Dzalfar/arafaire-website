@@ -46,6 +46,15 @@
                                     </a>
                                     <div class="d-flex align-items-start gap-3">
                                         <span class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: rgba(255,255,255,0.16);">
+                                            <i class="fa fa-map-marker-alt"></i>
+                                        </span>
+                                        <div>
+                                            <div class="text-white-50" style="font-size: 11px;">Licensed Office (PJB/LPA/2026/159)</div>
+                                            <span>Unit No.9, Block A, 2nd Floor, Simpang 188, Jalan Babu Raja, Kiarong, Brunei-Muara BE1318, Brunei Darussalam · Mon–Sat 08:30–17:30</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start gap-3">
+                                        <span class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: rgba(255,255,255,0.16);">
                                             <i class="fa fa-shield-alt"></i>
                                         </span>
                                         <div>

@@ -1,15 +1,21 @@
 <template>
     <base-layout>
         <Head>
-            <title>Available Jobs</title>
-            <meta name="description" content="Browse available job categories and manpower positions managed by Arafaire Employment Agency in Brunei Darussalam." head-key="description" />
+            <title>Available Jobs in Brunei — Domestic Helpers, Caregivers, Drivers &amp; Hospitality</title>
+            <meta name="description" content="Browse open job categories and available manpower positions in Brunei Darussalam managed by Arafaire Employment Agency (License No. PJB/LPA/2026/159)." head-key="description" />
         </Head>
 
         <!-- Hero Banner -->
         <div class="mb-4 p-4 p-md-5 w-100" style="background: linear-gradient(135deg, #0E4D45 0%, #1D7364 100%);">
             <div class="text-center text-white">
-                <h1 class="fs-2 fw-bold mb-2 text-white">Available Job Categories</h1>
-                <p class="lead mb-0" style="color: #E3F2E8;">Browse open positions managed by Arafaire Employment Agency</p>
+                <h1 class="fs-2 fw-bold mb-2 text-white">Available Jobs &amp; Manpower Categories in Brunei</h1>
+                <p class="lead mb-3" style="color: #E3F2E8;">Browse open positions managed by Arafaire Employment Agency (License No. PJB/LPA/2026/159)</p>
+                <div class="d-flex justify-content-center flex-wrap gap-2 small">
+                    <Link href="/layanan/domestic-helpers" class="badge bg-white text-dark text-decoration-none px-3 py-2">Domestic helper options in Brunei</Link>
+                    <Link href="/layanan/caregivers" class="badge bg-white text-dark text-decoration-none px-3 py-2">Caregiver recruitment</Link>
+                    <Link href="/layanan/drivers" class="badge bg-white text-dark text-decoration-none px-3 py-2">Drivers in Brunei</Link>
+                    <Link href="/layanan/hospitality-staff" class="badge bg-white text-dark text-decoration-none px-3 py-2">Hospitality staff</Link>
+                </div>
             </div>
         </div>
 
@@ -55,7 +61,8 @@
                             <div class="card-body d-flex flex-column">
                                 <h2 class="h4 card-title fw-bold mb-1" style="color: #0E4D45;">{{ job.posisi }}</h2>
                                 <p class="text-muted small mb-2">
-                                    <i class="fa fa-map-marker-alt me-1"></i> {{ job.lokasi }}
+                                    <i class="fa fa-map-marker-alt me-1"></i> {{ job.lokasi || 'Brunei Darussalam' }}
+                                    <span v-if="job.updated_at" class="ms-2">· Updated {{ formatDate(job.updated_at) }}</span>
                                 </p>
                                 <p class="text-muted small mb-3 flex-grow-1">
                                     {{ job.deskripsi }}
@@ -99,4 +106,8 @@ const filteredJobs = computed(() => {
         (j.skill && j.skill.toLowerCase().includes(q))
     );
 });
+const formatDate = (val) => {
+    if (!val) return '';
+    return new Date(val).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+};
 </script>

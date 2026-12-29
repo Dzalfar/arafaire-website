@@ -1023,7 +1023,7 @@
     ]
   },
   "resources/js/Frontend/Home.vue": {
-    "file": "assets/Home-fQiRjUrZ.js",
+    "file": "assets/Home-DriMHykt.js",
     "name": "Home",
     "src": "resources/js/Frontend/Home.vue",
     "isDynamicEntry": true,
@@ -1048,7 +1048,7 @@
     ]
   },
   "resources/js/Frontend/Layanan.vue": {
-    "file": "assets/Layanan-CroqLvvP.js",
+    "file": "assets/Layanan-CZczCM3F.js",
     "name": "Layanan",
     "src": "resources/js/Frontend/Layanan.vue",
     "isDynamicEntry": true,
@@ -1057,7 +1057,7 @@
     ]
   },
   "resources/js/Frontend/Lowongan.vue": {
-    "file": "assets/Lowongan-DDTYd2lE.js",
+    "file": "assets/Lowongan-B2qM_prd.js",
     "name": "Lowongan",
     "src": "resources/js/Frontend/Lowongan.vue",
     "isDynamicEntry": true,
@@ -1242,7 +1242,7 @@
     ]
   },
   "resources/js/Frontend/Public/Enquiry.vue": {
-    "file": "assets/Enquiry-CKTXTOmv.js",
+    "file": "assets/Enquiry-Cdjz2ZIS.js",
     "name": "Enquiry",
     "src": "resources/js/Frontend/Public/Enquiry.vue",
     "isDynamicEntry": true,
@@ -1266,8 +1266,17 @@
       "assets/el-input-ByIMwATu.css"
     ]
   },
+  "resources/js/Frontend/ServiceDetail.vue": {
+    "file": "assets/ServiceDetail-2iSgWxPE.js",
+    "name": "ServiceDetail",
+    "src": "resources/js/Frontend/ServiceDetail.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_id-Yij-4OL7.js"
+    ]
+  },
   "resources/js/Frontend/Tentang.vue": {
-    "file": "assets/Tentang-CKJFSQSS.js",
+    "file": "assets/Tentang-DrKNlVJ0.js",
     "name": "Tentang",
     "src": "resources/js/Frontend/Tentang.vue",
     "isDynamicEntry": true,
@@ -1326,7 +1335,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-CIOj44uS.js",
+    "file": "assets/app-B_l6xDBp.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -1349,6 +1358,7 @@
       "resources/js/Frontend/Privacy.vue",
       "resources/js/Frontend/Public/CountryBiodata.vue",
       "resources/js/Frontend/Public/Enquiry.vue",
+      "resources/js/Frontend/ServiceDetail.vue",
       "resources/js/Frontend/Tentang.vue",
       "resources/js/Frontend/Terms.vue"
     ],

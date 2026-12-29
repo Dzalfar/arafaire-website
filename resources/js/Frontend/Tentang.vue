@@ -28,6 +28,19 @@
                         <p class="text-muted">
                             Through our private Client Portal, verified employers can review complete candidate biodata, download CVs, shortlist up to 4 preferred candidates, and coordinate directly with our Admin team via WhatsApp.
                         </p>
+                        <div class="p-3 rounded-3 bg-light border small mb-3">
+                            <div class="mb-1"><strong>Official Business Name:</strong> Arafaire Employment Agency (Est. 2023)</div>
+                            <div class="mb-1"><strong>License No.:</strong> PJB/LPA/2026/159</div>
+                            <div class="mb-1"><strong>Office Address:</strong> Unit No.9, Block A, 2nd Floor, Simpang 188, Jalan Babu Raja, Kiarong, Brunei-Muara BE1318, Brunei Darussalam</div>
+                            <div class="mb-1"><strong>Operating Hours:</strong> Monday – Saturday, 08:30 – 17:30 (BNT)</div>
+                            <div class="mb-1"><strong>Service Area:</strong> Brunei-Muara, Tutong, Kuala Belait, Seria &amp; Temburong</div>
+                            <div><strong>Contact:</strong> <a href="tel:+6738927926">+673 892 7926</a> · <a href="mailto:info@arafaire.com">info@arafaire.com</a></div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <Link href="/layanan" class="btn btn-outline-success btn-sm fw-semibold">Explore Recruitment Services</Link>
+                            <Link href="/lowongan" class="btn btn-outline-secondary btn-sm fw-semibold">Available Jobs in Brunei</Link>
+                            <Link href="/enquiry" class="btn btn-success btn-sm fw-semibold">Request a Recruitment Consultation</Link>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -36,5 +49,5 @@
 </template>
 
 <script setup>
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 </script>

@@ -1,8 +1,8 @@
 <template>
     <base-layout>
         <Head>
-            <title>Home</title>
-            <meta name="description" content="Licensed recruitment agency in Brunei Darussalam (License No. PJB/LPA/2026/159) providing verified domestic helpers, elderly care assistants, drivers, waiters, and skilled workers." head-key="description" />
+            <title>Brunei Recruitment Agency | Domestic Helpers, Caregivers &amp; Skilled Workers</title>
+            <meta name="description" content="Arafaire Employment Agency is a licensed Brunei recruitment agency (License No. PJB/LPA/2026/159) providing verified domestic helpers, elderly care assistants, drivers, waiters, and skilled workers." head-key="description" />
         </Head>
 
         <!-- 6.2 HERO SECTION -->
@@ -11,26 +11,33 @@
             <div class="container py-lg-4 position-relative" style="z-index: 2;">
                 <div class="row align-items-center g-5">
                     <div class="col-12 col-lg-6" data-reveal>
-                        <img src="/images/logo/logo-arafaire.png" alt="Arafaire Employment Agency" style="height: 58px; width: auto; object-fit: contain;" class="mb-4" />
+                        <img src="/images/logo/logo-arafaire.png" alt="Arafaire Employment Agency Brunei Logo" style="height: 58px; width: auto; object-fit: contain;" class="mb-4" />
                         <div class="text-uppercase fw-bold small mb-2" style="color: #1D7364; letter-spacing: 0.2em;">
-                            Company Profile · Connecting Talent · Building Futures
+                            Licensed Employment Agency in Brunei · Connecting Talent
                         </div>
-                        <h1 class="arafaire-section-title display-4 fw-bold mb-3" style="line-height: 1.05;">
-                            Connecting<br />Talent
+                        <h1 class="arafaire-section-title display-5 fw-bold mb-3" style="line-height: 1.1;">
+                            Brunei Recruitment Agency — Connecting Talent
                         </h1>
-                        <p class="fs-5 mb-4" style="color: #5F7A75; max-width: 520px;">
-                            Reliable recruitment for households, families, and businesses in Brunei Darussalam — from candidate selection to arrival and aftercare.
+                        <p class="fs-5 mb-4" style="color: #5F7A75; max-width: 540px;">
+                            Reliable recruitment for households, families, and businesses in Brunei Darussalam — verified domestic helpers, caregivers, drivers, and hospitality staff from selection to arrival and aftercare.
                         </p>
-                        <div class="mb-4">
-                            <span class="arafaire-pill small">PJB/LPA/2026/159</span>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+                            <span class="arafaire-pill small">License No. PJB/LPA/2026/159</span>
+                            <span class="small text-muted">Kiarong, Brunei-Muara · Mon–Sat 08:30–17:30</span>
                         </div>
-                        <div class="d-flex flex-wrap gap-3">
-                            <a href="#services" class="arafaire-btn arafaire-btn-primary">
-                                Our Services <i class="fa fa-arrow-down ms-1"></i>
-                            </a>
-                            <Link :href="route('lowongan')" class="arafaire-btn arafaire-btn-outline">
-                                <i class="fa fa-users me-1"></i> Find Candidates
+                        <div class="d-flex flex-wrap gap-3 mb-3">
+                            <Link :href="route('enquiry.create')" class="arafaire-btn arafaire-btn-primary">
+                                <i class="fab fa-whatsapp me-1"></i> Request a Recruitment Consultation
                             </Link>
+                            <Link :href="route('lowongan')" class="arafaire-btn arafaire-btn-outline">
+                                <i class="fa fa-users me-1"></i> Available Jobs in Brunei
+                            </Link>
+                        </div>
+                        <div class="d-flex flex-wrap gap-3 small">
+                            <Link href="/layanan/domestic-helpers" class="text-decoration-underline fw-semibold" style="color: #0E4D45;">Domestic helper options in Brunei</Link>
+                            <Link href="/layanan/caregivers" class="text-decoration-underline fw-semibold" style="color: #0E4D45;">Caregiver recruitment</Link>
+                            <Link href="/layanan/drivers" class="text-decoration-underline fw-semibold" style="color: #0E4D45;">Drivers</Link>
+                            <Link href="/layanan/hospitality-staff" class="text-decoration-underline fw-semibold" style="color: #0E4D45;">Hospitality staff</Link>
                         </div>
                     </div>
                     <div class="col-12 col-lg-6" data-reveal>

@@ -45,7 +45,11 @@ class AgentReadinessController extends Controller
 
 - [Home]({$base}/): Overview of Arafaire Employment Agency, recruitment services, 6-step placement process, and enquiry form.
 - [About Us]({$base}/tentang-kami): Agency background, license details (PJB/LPA/2026/159), and client portal overview.
-- [Our Services]({$base}/layanan): Domestic Helpers, Baby Sitters & Caregivers, Waiters & Hospitality, and Drivers.
+- [Our Services]({$base}/layanan): Overview of manpower recruitment services in Brunei.
+- [Domestic Helpers in Brunei]({$base}/layanan/domestic-helpers): Verified domestic helpers (ART) for Brunei households.
+- [Caregivers & Elderly Care in Brunei]({$base}/layanan/caregivers): Screened elderly care assistants and baby sitters.
+- [Private & Corporate Drivers in Brunei]({$base}/layanan/drivers): Licensed household and commercial drivers.
+- [Waiters & Hospitality Staff in Brunei]({$base}/layanan/hospitality-staff): Waiters, baristas, and F&B staff for Brunei businesses.
 - [Available Jobs]({$base}/lowongan): Current open job categories and manpower positions in Brunei.
 - [Candidate Selection Guide]({$base}/panduan): 4-step guide to requesting Client Portal access and shortlisting candidates.
 - [Contact & Enquiry]({$base}/enquiry): Submit a recruitment enquiry or request Client Portal access via WhatsApp.

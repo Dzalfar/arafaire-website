@@ -16,6 +16,20 @@ Route::namespace('Frontend')->group(function () {
         return Inertia::render('Layanan');
     })->name('layanan');
 
+    Route::get('/layanan/{slug}', function (string $slug) {
+        $categories = \App\Support\SiteMetadata::serviceCategories();
+        if (!isset($categories[$slug])) {
+            abort(404);
+        }
+        return Inertia::render('ServiceDetail', [
+            'service' => $categories[$slug],
+            'otherServices' => array_values(array_filter(
+                $categories,
+                fn ($item) => $item['slug'] !== $slug
+            )),
+        ]);
+    })->whereIn('slug', ['domestic-helpers', 'caregivers', 'drivers', 'hospitality-staff'])->name('layanan.detail');
+
     Route::get('/panduan', 'HomeController@panduan')->name('panduan');
 
     Route::get('/terms', function () {

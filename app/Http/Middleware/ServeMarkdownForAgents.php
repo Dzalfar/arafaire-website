@@ -86,7 +86,9 @@ class ServeMarkdownForAgents
             '/enquiry' => $this->enquiryMarkdown($base),
             '/terms' => $this->termsMarkdown($base),
             '/privacy' => $this->privacyMarkdown($base),
-            default => "Canonical URL: {$meta['canonical']}\n",
+            default => !empty($meta['service_slug'])
+                ? $this->serviceDetailMarkdown($meta['service_slug'], $base)
+                : "Canonical URL: {$meta['canonical']}\n",
         };
 
         $footer = "\n## Contact & Links\n\n"
@@ -126,6 +128,32 @@ class ServeMarkdownForAgents
             . "Arafaire Employment Agency (License No. " . SiteMetadata::LICENSE_NO . ") specializes in recruiting, training, and placing skilled domestic and commercial workers for households and businesses in Brunei Darussalam.\n\n"
             . "Through our private Client Portal, verified employers can review complete candidate biodata, download CVs, shortlist up to 4 preferred candidates, and coordinate directly with our Admin team via WhatsApp.\n\n"
             . "Learn how to get started in our [Guide]({$base}/panduan) or [Submit an Enquiry]({$base}/enquiry).\n";
+    }
+
+    protected function serviceDetailMarkdown(string $slug, string $base): string
+    {
+        $svc = SiteMetadata::serviceCategories()[$slug] ?? null;
+        if (!$svc) {
+            return '';
+        }
+
+        $out = "## Overview\n\n{$svc['summary']}\n\n## Key Duties & Scope\n\n";
+        foreach ($svc['duties'] as $duty) {
+            $out .= "- {$duty}\n";
+        }
+        $out .= "\n## Screening & Verification Standards\n\n";
+        foreach ($svc['requirements'] as $req) {
+            $out .= "- {$req}\n";
+        }
+        if (!empty($svc['faqs'])) {
+            $out .= "\n## Frequently Asked Questions\n\n";
+            foreach ($svc['faqs'] as $faq) {
+                $out .= "### {$faq['q']}\n{$faq['a']}\n\n";
+            }
+        }
+        $out .= "Browse [Available Jobs]({$base}/lowongan), read our [Guide]({$base}/panduan), or [Request a Recruitment Consultation]({$base}/enquiry).\n";
+
+        return $out;
     }
 
     protected function servicesMarkdown(string $base): string
