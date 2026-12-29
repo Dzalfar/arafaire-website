@@ -97,6 +97,6 @@ class UserController extends Controller
             return back();
         }
         DB::commit();
-        return redirect()->route('admin.dashboard');
+        return redirect()->route('admin.password')->with('success', 'Password updated successfully!');
     }
 }

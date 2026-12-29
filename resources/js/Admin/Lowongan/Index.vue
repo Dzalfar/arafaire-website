@@ -168,8 +168,9 @@ const hapus = (id) => {
                 fetchData(1);
                 ElMessage.success('Job deleted successfully!');
             },
-            onError: () => {
-                ElMessage.error('Failed to delete job.');
+            onError: (errors) => {
+                const msg = Object.values(errors || {})[0] || 'Failed to delete job.';
+                ElMessage.error(msg);
             },
         });
     }).catch(() => {});

@@ -74,6 +74,10 @@ class Handler extends ExceptionHandler
 
                 return redirect()->route($targetRoute)->with('error', $message);
             }
+
+            if ($request->is('portal*') && $status === 404) {
+                return redirect()->route('portal.index')->with('error', 'Worker profile is no longer available.');
+            }
         }
 
         return $response;

@@ -93,7 +93,7 @@
                                     <label class="form-label fw-semibold">Gender *</label>
                                     <el-select v-model="form.jenis_kelamin" class="w-100">
                                         <el-option label="Female" value="Perempuan" />
-                                        <el-option label="Male" value="Laki-laki" />
+                                        <el-option label="Male" value="Laki-Laki" />
                                     </el-select>
                                 </div>
                                 <div class="col-md-4">
@@ -102,7 +102,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label class="form-label fw-semibold">Date of Birth</label>
-                                    <el-input v-model="form.tanggal_lahir" type="date" />
+                                    <el-input v-model="form.tanggal_lahir" type="date" @change="calcAge" />
                                 </div>
                                 <div class="col-md-3">
                                     <label class="form-label fw-semibold">Age (Years)</label>
@@ -525,6 +525,15 @@ const selectedPosisiName = computed(() => {
 
 const addExperience = () => {
     form.value.pengalaman_kerja.push({ negara: '', posisi: '', tahun: '' });
+};
+
+const calcAge = () => {
+    if (!form.value.tanggal_lahir) return;
+    const birth = new Date(form.value.tanggal_lahir);
+    if (Number.isNaN(birth.getTime())) return;
+    const diff = Date.now() - birth.getTime();
+    const ageDate = new Date(diff);
+    form.value.umur = Math.abs(ageDate.getUTCFullYear() - 1970);
 };
 
 const onFileChange = (event, field) => {

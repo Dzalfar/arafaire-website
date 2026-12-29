@@ -27,14 +27,14 @@ class PortalSelectionController extends Controller
 
         if ($existing) {
             if ($existing->status === 'processed') {
-                return redirect()->back()->with('error', 'This candidate is already hired/placed and cannot be removed.');
+                return redirect()->back(302, [], route('portal.index'))->with('error', 'This candidate is already hired/placed and cannot be removed.');
             }
             if ($existing->status === 'cancelled') {
                 $currentCount = WorkerSelection::where('client_account_id', $account->id)
                     ->where('status', '!=', 'cancelled')
                     ->count();
                 if ($currentCount >= 4) {
-                    return redirect()->back()->with('error', 'Maximum 4 candidates can be selected.');
+                    return redirect()->back(302, [], route('portal.index'))->with('error', 'Maximum 4 candidates can be selected.');
                 }
                 $existing->update([
                     'status' => 'pending',
@@ -46,17 +46,17 @@ class PortalSelectionController extends Controller
                     'interview_link' => null,
                     'admin_notes' => null,
                 ]);
-                return redirect()->back()->with('success', 'Candidate added to your selection list.');
+                return redirect()->back(302, [], route('portal.index'))->with('success', 'Candidate added to your selection list.');
             }
             $existing->delete();
-            return redirect()->back()->with('success', 'Candidate removed from your selection list.');
+            return redirect()->back(302, [], route('portal.index'))->with('success', 'Candidate removed from your selection list.');
         }
 
         $currentCount = WorkerSelection::where('client_account_id', $account->id)
             ->where('status', '!=', 'cancelled')
             ->count();
         if ($currentCount >= 4) {
-            return redirect()->back()->with('error', 'Maximum 4 candidates can be selected.');
+            return redirect()->back(302, [], route('portal.index'))->with('error', 'Maximum 4 candidates can be selected.');
         }
 
         $pekerja = Pekerja::whereIn('status', ['tersedia', 'dipesan'])->findOrFail($pekerjaId);
@@ -83,7 +83,7 @@ class PortalSelectionController extends Controller
             $admin->notify(new WorkerSelected($account, $pekerja));
         }
 
-        return redirect()->back()->with('success', 'Candidate added to your selection list.');
+        return redirect()->back(302, [], route('portal.index'))->with('success', 'Candidate added to your selection list.');
     }
 
     public function requestInterview(Request $request)
@@ -117,7 +117,7 @@ class PortalSelectionController extends Controller
 
         $targets = $query->with('pekerja')->get();
         if ($targets->isEmpty()) {
-            return redirect()->back()->withErrors([
+            return redirect()->back(302, [], route('portal.index'))->withErrors([
                 'preferred_date' => 'No active candidate to schedule. Please select an available candidate first (already Hired candidates cannot be scheduled).',
             ]);
         }
@@ -156,7 +156,7 @@ class PortalSelectionController extends Controller
             }
         }
 
-        return redirect()->back()->with('success', 'Interview request submitted! Our Admin will confirm your schedule shortly.');
+        return redirect()->back(302, [], route('portal.index'))->with('success', 'Interview request submitted! Our Admin will confirm your schedule shortly.');
     }
 
     public function contactAdmin()

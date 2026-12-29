@@ -68,7 +68,7 @@ class CountryBiodataController extends Controller
             'tempat_lahir' => 'nullable|string|max:100',
             'tanggal_lahir' => 'nullable|date',
             'umur' => 'nullable|integer|min:17|max:65',
-            'jenis_kelamin' => 'required|in:Perempuan,Laki-laki',
+            'jenis_kelamin' => 'required|in:Perempuan,Laki-Laki,Laki-laki',
             'status_perkawinan' => 'nullable|string|max:50',
             'tinggi_badan' => 'nullable|integer|min:100|max:220',
             'berat_badan' => 'nullable|integer|min:30|max:180',
@@ -109,9 +109,9 @@ class CountryBiodataController extends Controller
             'expected_salary' => 'nullable|string|max:60',
             'total_deduction' => 'nullable|string|max:60',
             'catatan_salary' => 'nullable|string|max:300',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            'foto_passport' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
-            'foto_sim' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'foto_passport' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+            'foto_sim' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $fotoPath = null;
@@ -148,7 +148,7 @@ class CountryBiodataController extends Controller
             'tempat_lahir' => !empty($validated['tempat_lahir']) ? $validated['tempat_lahir'] : '-',
             'tanggal_lahir' => !empty($validated['tanggal_lahir']) ? $validated['tanggal_lahir'] : '2000-01-01',
             'umur' => $umur,
-            'jenis_kelamin' => $validated['jenis_kelamin'],
+            'jenis_kelamin' => strtolower($validated['jenis_kelamin']) === 'laki-laki' ? 'Laki-Laki' : 'Perempuan',
             'status_perkawinan' => !empty($validated['status_perkawinan']) ? $validated['status_perkawinan'] : 'Single',
             'tinggi_badan' => $validated['tinggi_badan'] ?? null,
             'berat_badan' => $validated['berat_badan'] ?? null,

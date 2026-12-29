@@ -171,6 +171,13 @@ class LowonganController extends Controller
 
     public function destroy($id)
     {
+        $pekerjaCount = \App\Models\Pekerja::withTrashed()->where('lowongan_id', $id)->count();
+        if ($pekerjaCount > 0) {
+            return redirect()->route('admin.lowongan.index')->withErrors([
+                'error' => "Cannot delete this job because {$pekerjaCount} worker biodata record(s) are still linked to it. Set its status to Closed or reassign those workers first.",
+            ]);
+        }
+
         DB::beginTransaction();
         try {
             $hapus_db = Lowongan::destroy($id);
@@ -178,7 +185,7 @@ class LowonganController extends Controller
             return redirect()->route('admin.lowongan.index');
         } catch (\Exception $e) {
             DB::rollback();
-            return back()->withErrors(['error' => $e->getMessage()]);
+            return redirect()->route('admin.lowongan.index')->withErrors(['error' => $e->getMessage()]);
         }
     }
 

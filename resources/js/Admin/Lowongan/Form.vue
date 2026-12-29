@@ -131,6 +131,10 @@ export default {
                 onFinish:() => {
                     this.loading = false;
                 },
+                onError: (errors) => {
+                    const msg = Object.values(errors || {})[0] || 'Failed to save job. Please check your inputs.';
+                    ElMessage.error(msg);
+                },
                 onSuccess: () => {
                     return this.$swal.fire({
                         icon: 'success',
