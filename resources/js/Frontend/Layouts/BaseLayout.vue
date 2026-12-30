@@ -299,4 +299,18 @@ onUnmounted(() => {
     font-size: 14px;
     letter-spacing: 0.3px;
 }
+@media (max-width: 767.98px) {
+    .floating-wa-btn {
+        bottom: 16px;
+        right: 16px;
+        padding: 12px;
+        border-radius: 50%;
+    }
+    .floating-wa-btn i {
+        font-size: 24px;
+    }
+    .floating-wa-label {
+        display: none;
+    }
+}
 </style>

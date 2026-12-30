@@ -17,10 +17,13 @@ import axios from 'axios';
 import dayjs from 'dayjs';
 import 'dayjs/locale/id';
 dayjs.locale('id');
-const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'ARAFAIRE EMPLOYMENT AGENCY';
+const appName = 'Arafaire Employment Agency';
 
 createInertiaApp({
-    title: (title) => `${title} - ${appName}`,
+    title: (title) => {
+        if (!title) return appName;
+        return title.toLowerCase().includes('arafaire') ? title : `${title} | ${appName}`;
+    },
     resolve: (name) => resolvePageComponent(`./Frontend/${name}.vue`, import.meta.glob('./Frontend/**/*.vue')),
     setup({ el, App, props, plugin }) {
         el.removeAttribute("data-page");

@@ -14,10 +14,13 @@ import dayjs from 'dayjs';
 import 'dayjs/locale/id';
 dayjs.locale('id');
 
-const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'ARAFAIRE EMPLOYMENT AGENCY';
+const appName = 'Arafaire Admin';
 
 createInertiaApp({
-    title: (title) => `${title} - ${appName}`,
+    title: (title) => {
+        if (!title) return appName;
+        return title.toLowerCase().includes('arafaire') ? title : `${title} | ${appName}`;
+    },
     resolve: (name) => resolvePageComponent(`./Admin/${name}.vue`, import.meta.glob('./Admin/**/*.vue')),
     setup({ el, App, props, plugin }) {
         const app = createApp({ render: () => h(App, props) })

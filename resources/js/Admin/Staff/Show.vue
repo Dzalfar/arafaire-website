@@ -1,27 +1,27 @@
 <template>
-    <base-layout title="Detail Relawan">
+    <base-layout title="Staff Details">
         <div class="content">
             <div class="content-heading d-flex justify-content-between align-items-center">
-                <span>Detail Staff</span>
+                <span>Staff Details</span>
                 <div class="space-x-1">
                     <a :href="route('admin.staff.edit', {id : data.id})" class="ep-button">
                         <i class="si si-note me-1"></i>
-                        Ubah
+                        Edit
                     </a>
                     <el-button type="danger" @click.prevent="hapus(data.id)">
                         <i class="si si-trash me-1"></i>
-                        Hapus
+                        Delete
                     </el-button>
                 </div>
             </div>
             <div class="block block-rounded block-bordered">
                 <div class="block-content p-3">
                     <el-descriptions :column="2" border>
-                        <el-descriptions-item label="Nama Lengkap">{{ data.nama }}</el-descriptions-item>
+                        <el-descriptions-item label="Full Name">{{ data.nama }}</el-descriptions-item>
                         <el-descriptions-item label="Email">{{ data.email }}</el-descriptions-item>
                         <el-descriptions-item label="Username">{{ data.username }}</el-descriptions-item>
-                        <el-descriptions-item label="level">{{ data.level_label }}</el-descriptions-item>
-                        <el-descriptions-item label="Dibuat">{{ format_date(data.created_at) }}</el-descriptions-item>
+                        <el-descriptions-item label="Role">{{ data.level_label }}</el-descriptions-item>
+                        <el-descriptions-item label="Created">{{ format_date(data.created_at) }}</el-descriptions-item>
                     </el-descriptions>
                 </div>
             </div>
