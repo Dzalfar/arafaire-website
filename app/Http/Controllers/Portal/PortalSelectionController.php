@@ -30,6 +30,10 @@ class PortalSelectionController extends Controller
                 return redirect()->back(302, [], route('portal.index'))->with('error', 'This candidate is already hired/placed and cannot be removed.');
             }
             if ($existing->status === 'cancelled') {
+                $availablePekerja = Pekerja::whereIn('status', ['tersedia', 'dipesan'])->find($pekerjaId);
+                if (!$availablePekerja) {
+                    return redirect()->back(302, [], route('portal.index'))->with('error', 'This candidate is no longer available for selection.');
+                }
                 $currentCount = WorkerSelection::where('client_account_id', $account->id)
                     ->where('status', '!=', 'cancelled')
                     ->count();
@@ -162,7 +166,9 @@ class PortalSelectionController extends Controller
     public function contactAdmin()
     {
         $user = auth()->guard('web')->user();
-        $account = ClientAccount::with(['selections.pekerja'])
+        $account = ClientAccount::with(['selections' => function ($q) {
+                $q->where('status', '!=', 'cancelled')->with('pekerja');
+            }])
             ->where('user_id', $user->id)
             ->latest('id')
             ->firstOrFail();

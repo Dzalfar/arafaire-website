@@ -46,12 +46,19 @@ class ClientAccountController extends Controller
 
     public function toggleStatus($id)
     {
-        $account = ClientAccount::with('user')->findOrFail($id);
+        $account = ClientAccount::with(['user', 'enquiry'])->findOrFail($id);
 
         if ($account->status === 'disabled') {
-            $newStatus = $account->first_login_at ? 'active' : 'pending_login';
-            if ($account->expires_at && $account->expires_at->isPast()) {
-                $newStatus = 'expired';
+            $hasHired = $account->selections()->where('status', 'processed')->exists()
+                || ($account->enquiry && $account->enquiry->status === 'hired');
+
+            if ($hasHired) {
+                $newStatus = 'hired';
+            } else {
+                $newStatus = $account->first_login_at ? 'active' : 'pending_login';
+                if ($account->expires_at && $account->expires_at->isPast()) {
+                    $newStatus = 'expired';
+                }
             }
             $account->update(['status' => $newStatus]);
             if ($account->user) {

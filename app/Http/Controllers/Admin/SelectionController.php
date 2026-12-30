@@ -67,7 +67,13 @@ class SelectionController extends Controller
             'admin_notes' => ['nullable', 'string', 'max:500'],
         ]);
 
-        $scheduledAt = \Carbon\Carbon::parse($validated['scheduled_date'] . ' ' . $validated['scheduled_time']);
+        try {
+            $scheduledAt = \Carbon\Carbon::parse($validated['scheduled_date'] . ' ' . $validated['scheduled_time']);
+        } catch (\Throwable $e) {
+            return redirect()->route('admin.selections.index')
+                ->withErrors(['scheduled_time' => 'Invalid time format. Please use HH:MM (e.g. 10:00).'])
+                ->with('error', 'Invalid interview time format. Please use HH:MM (e.g. 10:00).');
+        }
 
         $selection->update([
             'status' => 'interview_scheduled',

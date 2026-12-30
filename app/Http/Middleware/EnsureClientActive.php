@@ -24,9 +24,13 @@ class EnsureClientActive
 
         if ($account->expires_at && $account->expires_at->isPast() && $account->status !== 'hired') {
             $account->update(['status' => 'expired']);
+            $user->update(['is_active' => false, 'aktif' => 0]);
             $account->enquiry?->update(['status' => 'expired']);
+            $validDays = (int) ($account->valid_days ?: 3);
             auth()->guard('web')->logout();
-            return redirect()->route('portal.login')->withErrors(['login' => 'Masa berlaku akun 3 hari Anda telah berakhir.']);
+            return redirect()->route('portal.login')->withErrors([
+                'login' => "Your {$validDays}-day portal access has expired. Please contact Arafaire Admin for an extension.",
+            ]);
         }
 
         return $next($request);

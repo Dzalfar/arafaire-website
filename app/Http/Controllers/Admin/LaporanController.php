@@ -130,7 +130,7 @@ class LaporanController extends Controller
             'periode_label' => $this->getPeriodLabel($request),
         ];
 
-        $limit = $request->input('limit', 25);
+        $limit = min(100, max(1, (int) $request->input('limit', 25)));
         $paginated = $query->paginate($limit);
 
         return response()->json([

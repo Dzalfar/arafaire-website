@@ -14,7 +14,6 @@ class Kernel extends ConsoleKernel
      * @return void
      */
     protected $commands = [
-        Commands\InvoiceCron::class,
         Commands\ExpireClientAccounts::class,
     ];
 
@@ -26,9 +25,6 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')->hourly();
-        $schedule->command('invoice:cron')
-        ->everyMinute();
         $schedule->command('clients:expire')->hourly();
     }
 
