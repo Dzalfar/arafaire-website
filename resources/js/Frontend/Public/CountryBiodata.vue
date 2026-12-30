@@ -112,11 +112,11 @@
                                     <label class="form-label fw-semibold">Religion</label>
                                     <el-select v-model="form.agama" class="w-100" clearable placeholder="Select religion">
                                         <el-option label="Islam" value="Islam" />
-                                        <el-option label="Christian" value="Kristen" />
-                                        <el-option label="Catholic" value="Katolik" />
+                                        <el-option label="Christian" value="Christian" />
+                                        <el-option label="Catholic" value="Catholic" />
                                         <el-option label="Hindu" value="Hindu" />
-                                        <el-option label="Buddhist" value="Buddha" />
-                                        <el-option label="Other" value="Lainnya" />
+                                        <el-option label="Buddhist" value="Buddhist" />
+                                        <el-option label="Other" value="Other" />
                                     </el-select>
                                 </div>
                                 <div class="col-md-3">
@@ -209,10 +209,10 @@
                                 <div class="col-md-12">
                                     <label class="form-label fw-semibold">Last Education</label>
                                     <el-select v-model="form.pendidikan_terakhir" class="w-100" clearable placeholder="Select education">
-                                        <el-option label="Elementary School (SD)" value="SD" />
-                                        <el-option label="Junior High School (SMP)" value="SMP" />
-                                        <el-option label="Senior High School (SMA / SMK)" value="SMA / SMK" />
-                                        <el-option label="Diploma / Bachelor" value="Diploma / Sarjana" />
+                                        <el-option label="Elementary School" value="Elementary School" />
+                                        <el-option label="Junior High School" value="Junior High School" />
+                                        <el-option label="High School / Vocational" value="High School / Vocational" />
+                                        <el-option label="Diploma / Bachelor" value="Diploma / Bachelor" />
                                     </el-select>
                                 </div>
                                 <div class="col-md-4">
@@ -343,17 +343,17 @@
                             <div v-show="currentStep === 6" class="row g-3">
                                 <div class="col-12"><h3 class="h5 fw-bold mb-2" style="color: #0E4D45;">6. Upload Photo &amp; Documents</h3></div>
                                 <div class="col-md-4">
-                                    <label class="form-label fw-semibold">Worker Profile Photo (JPG/PNG, max 2MB)</label>
-                                    <input type="file" accept="image/jpeg,image/png" class="form-control" @change="onFileChange($event, 'foto')" />
+                                    <label class="form-label fw-semibold">Worker Profile Photo (JPG/PNG/WEBP, max 5MB)</label>
+                                    <input type="file" accept="image/jpeg,image/png,image/webp" class="form-control" @change="onFileChange($event, 'foto')" />
                                     <img v-if="previews.foto" :src="previews.foto" class="img-thumbnail mt-2" style="max-height: 160px;" />
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fw-semibold">Passport Photo (Optional)</label>
-                                    <input type="file" accept="image/jpeg,image/png" class="form-control" @change="onFileChange($event, 'foto_passport')" />
+                                    <label class="form-label fw-semibold">Passport Photo (Optional, max 5MB)</label>
+                                    <input type="file" accept="image/jpeg,image/png,image/webp" class="form-control" @change="onFileChange($event, 'foto_passport')" />
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label fw-semibold">Driving License Photo (Optional)</label>
-                                    <input type="file" accept="image/jpeg,image/png" class="form-control" @change="onFileChange($event, 'foto_sim')" />
+                                    <label class="form-label fw-semibold">Driving License Photo (Optional, max 5MB)</label>
+                                    <input type="file" accept="image/jpeg,image/png,image/webp" class="form-control" @change="onFileChange($event, 'foto_sim')" />
                                 </div>
                             </div>
 
