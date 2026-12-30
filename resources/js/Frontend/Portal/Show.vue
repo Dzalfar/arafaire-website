@@ -79,12 +79,16 @@
                                 <div class="col-sm-6"><strong>Height / Weight:</strong> {{ pekerja.tinggi_badan || '-' }} cm / {{ pekerja.berat_badan || '-' }} kg</div>
                                 <div class="col-sm-6"><strong>Education:</strong> {{ pekerja.pendidikan_terakhir || '-' }}</div>
                                 <div class="col-sm-6"><strong>Last Job:</strong> {{ pekerja.kerja_terakhir || '-' }}</div>
-                                <div class="col-sm-6"><strong>Expected Salary:</strong> {{ pekerja.expected_salary ? currency(pekerja.expected_salary) : '-' }}</div>
+                                <div class="col-sm-6"><strong>Expected Salary:</strong> {{ pekerja.expected_salary || '-' }}</div>
+                                <div class="col-12" v-if="pekerja.skills">
+                                    <strong>Skills:</strong>
+                                    <div class="mt-1" style="white-space: pre-line;">{{ pekerja.skills }}</div>
+                                </div>
                                 <div class="col-12" v-if="Array.isArray(pekerja.pengalaman_kerja) && pekerja.pengalaman_kerja.length">
                                     <strong>Work Experience:</strong>
                                     <ul class="mb-0 mt-1 ps-3">
                                         <li v-for="(exp, i) in pekerja.pengalaman_kerja" :key="i">
-                                            {{ exp.negara || exp.tempat || '-' }} — {{ exp.posisi || exp.pekerjaan || '-' }} ({{ exp.tahun || exp.durasi || '-' }})
+                                            {{ exp.negara_tempat || exp.negara || exp.tempat || '-' }} — {{ exp.posisi_tugas || exp.posisi || exp.pekerjaan || '-' }} ({{ exp.periode || exp.tahun || exp.durasi || '-' }})
                                         </li>
                                     </ul>
                                 </div>

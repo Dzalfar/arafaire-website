@@ -750,9 +750,9 @@ onMounted(() => {
             form.value.pengalaman_kerja = [];
         } else {
             form.value.pengalaman_kerja = form.value.pengalaman_kerja.map(item => ({
-                negara_tempat: item?.negara_tempat || '',
-                periode: item?.periode || '',
-                posisi_tugas: item?.posisi_tugas || '',
+                negara_tempat: item?.negara_tempat || item?.negara || '',
+                periode: item?.periode || item?.tahun || '',
+                posisi_tugas: item?.posisi_tugas || item?.posisi || '',
             }));
         }
         if (props.value.foto) {

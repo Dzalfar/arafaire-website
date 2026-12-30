@@ -13,13 +13,13 @@ class EnsureClientActive
         $user = auth()->guard('web')->user();
         if (!$user || $user->role !== 'client' || !$user->is_active) {
             auth()->guard('web')->logout();
-            return redirect()->route('portal.login')->withErrors(['login' => 'Silakan login menggunakan akun Client yang aktif.']);
+            return redirect()->route('portal.login')->withErrors(['login' => 'Please sign in with an active Client account.']);
         }
 
         $account = ClientAccount::where('user_id', $user->id)->latest('id')->first();
         if (!$account || in_array($account->status, ['expired', 'disabled', 'deleted'], true)) {
             auth()->guard('web')->logout();
-            return redirect()->route('portal.login')->withErrors(['login' => 'Masa berlaku akun Anda telah berakhir atau dinonaktifkan. Hubungi Admin Arafaire untuk perpanjangan.']);
+            return redirect()->route('portal.login')->withErrors(['login' => 'Your client account has expired or been disabled. Please contact Arafaire Admin for an extension.']);
         }
 
         if ($account->expires_at && $account->expires_at->isPast() && $account->status !== 'hired') {

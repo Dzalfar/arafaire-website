@@ -100,7 +100,7 @@ class LoginController extends Controller
                 return redirect()->route('admin.dashboard');
             }else{
                 return back()->withErrors([
-                    'email' => 'Username / Email atau password salah!',
+                    'email' => 'Invalid username / email or password!',
                 ]);
             }
         }
