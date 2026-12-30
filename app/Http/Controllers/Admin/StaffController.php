@@ -105,6 +105,10 @@ class StaffController extends Controller
         DB::beginTransaction();
         try {
             $data = Admin::findOrFail($id);
+            if ((int) auth()->guard('admin')->id() === (int) $data->id && $request->level !== Admin::ROLE_OWNER) {
+                DB::rollback();
+                return back()->withErrors(['level' => 'Cannot change your own Owner role.']);
+            }
             $data->nama = $request->nama;
             $data->email = $request->email;
             $data->username = $request->username;

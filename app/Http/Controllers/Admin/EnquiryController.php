@@ -57,7 +57,7 @@ class EnquiryController extends Controller
         $enquiry = ClientEnquiry::with('clientAccount')->findOrFail($id);
 
         if ($enquiry->clientAccount) {
-            return redirect()->back()->with('error', 'This enquiry already has a client account.');
+            return redirect()->route('admin.enquiries.index')->with('error', 'This enquiry already has a client account.');
         }
 
         $adminId = auth()->guard('admin')->id();

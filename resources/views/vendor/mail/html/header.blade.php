@@ -2,7 +2,7 @@
 <tr>
 <td class="header">
 <a href="{{ $url }}" style="display: inline-block;">
-<img src="{{ asset('/images/logo/logo_adelina_1.png') }}" class="logo" alt="AGAFIA ADDA MANDIRI" style="height: 50px; width: 425px; border-radius: 5px;">
+<img src="{{ asset('/images/logo/logo-arafaire.png') }}" class="logo" alt="Arafaire Employment Agency" style="height: 50px; width: auto; border-radius: 5px;">
 </a>
 </td>
 </tr>

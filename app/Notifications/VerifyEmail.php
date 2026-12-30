@@ -43,9 +43,9 @@ class VerifyEmail extends VerifyEmailNotification
     {
         return (new MailMessage)
             ->subject('Verifikasi Email')
-            ->line('Terima kasih telah mendaftar di AGAFIA ADDA MANDIRI! Untuk menyelesaikan proses pendaftaran, kami perlu memastikan bahwa alamat email ini benar-benar milik Anda.')
+            ->line('Terima kasih telah mendaftar di Arafaire Employment Agency! Untuk menyelesaikan proses pendaftaran, kami perlu memastikan bahwa alamat email ini benar-benar milik Anda.')
             ->action('Verifikasi alamat email', $this->verificationUrl($notifiable))
-            ->line('Jika Anda tidak mendaftar di AGAFIA ADDA MANDIRI, abaikan email ini.')
+            ->line('Jika Anda tidak mendaftar di Arafaire Employment Agency, abaikan email ini.')
             ->line('Terima kasih telah bergabung dengan kami!');
     }
 

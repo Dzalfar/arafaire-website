@@ -362,16 +362,26 @@ class PekerjaController extends Controller
         $pekerja->total_deduction = $request->total_deduction ?: '$1,200 PER ENTRY';
         $pekerja->catatan_salary = $request->catatan_salary;
 
-        $pekerja->status = $request->status ?: 'tersedia';
+        $admin = auth()->guard('admin')->user();
         $pekerja->tanggal_masuk = $request->tanggal_masuk ?: now()->toDateString();
 
-        if ($pekerja->status === 'diterima') {
-            $pekerja->tanggal_diterima = $request->tanggal_diterima ?: ($pekerja->tanggal_diterima ?: now()->toDateString());
+        if ($admin && $admin->isAdminIndonesia()) {
+            if (!$pekerja->exists) {
+                $pekerja->status = 'tersedia';
+                $pekerja->tanggal_diterima = null;
+                $pekerja->nama_majikan = null;
+            }
         } else {
-            $pekerja->tanggal_diterima = $request->tanggal_diterima ?: null;
-        }
+            $pekerja->status = $request->status ?: 'tersedia';
 
-        $pekerja->nama_majikan = $request->nama_majikan;
+            if ($pekerja->status === 'diterima') {
+                $pekerja->tanggal_diterima = $request->tanggal_diterima ?: ($pekerja->tanggal_diterima ?: now()->toDateString());
+            } else {
+                $pekerja->tanggal_diterima = $request->tanggal_diterima ?: null;
+            }
+
+            $pekerja->nama_majikan = $request->nama_majikan;
+        }
         $pekerja->catatan_admin = $request->catatan_admin;
 
         if ($request->hasFile('foto')) {
@@ -600,7 +610,17 @@ class PekerjaController extends Controller
         DB::beginTransaction();
         try {
             $pekerja = Pekerja::findOrFail($id);
-        $this->authorizeWorkerAccess($pekerja);
+            $this->authorizeWorkerAccess($pekerja);
+
+            $admin = auth()->guard('admin')->user();
+            if ($admin && $admin->isAdminIndonesia() && $pekerja->status === 'diterima') {
+                DB::rollback();
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Cannot delete a worker who has already been placed/hired.'
+                ], 403);
+            }
+
             $pekerja->delete();
             DB::commit();
             return response()->json([

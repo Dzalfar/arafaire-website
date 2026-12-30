@@ -48,7 +48,7 @@
                                     <el-input v-model="form.kode_pekerja" placeholder="ARF-001" size="large" />
                                 </el-form-item>
                             </el-col>
-                            <el-col :md="5">
+                            <el-col :md="5" v-if="canManageBruneiFields">
                                 <el-form-item label="Availability Status">
                                     <el-select v-model="form.status" class="w-100" size="large">
                                         <el-option label="Available (Shown on Web)" value="tersedia" />
@@ -63,7 +63,7 @@
                                     <el-input type="date" v-model="form.tanggal_masuk" size="large" />
                                 </el-form-item>
                             </el-col>
-                            <el-col :md="5" v-if="form.status === 'diterima'">
+                            <el-col :md="5" v-if="canManageBruneiFields && form.status === 'diterima'">
                                 <el-form-item label="Date Accepted by Employer">
                                     <el-input type="date" v-model="form.tanggal_diterima" size="large" />
                                 </el-form-item>
@@ -80,7 +80,7 @@
                                     </div>
                                 </el-form-item>
                             </el-col>
-                            <el-col :md="8" v-if="form.status === 'diterima'">
+                            <el-col :md="8" v-if="canManageBruneiFields && form.status === 'diterima'">
                                 <el-form-item label="Employer Name">
                                     <el-input v-model="form.nama_majikan" placeholder="Enter employer name..." />
                                 </el-form-item>
@@ -392,7 +392,7 @@
                                     <template #label>
                                         <div class="d-flex justify-content-between align-items-center w-100 gap-2">
                                             <span>Work Preferences (Shown with &#10003; in PDF)</span>
-                                            <el-button type="primary" size="small" plain @click="openPrefManager">
+                                            <el-button v-if="canManageBruneiFields" type="primary" size="small" plain @click="openPrefManager">
                                                 <i class="fa fa-sliders me-1"></i> Manage Options
                                             </el-button>
                                         </div>
@@ -410,7 +410,7 @@
                                         </el-checkbox>
                                     </el-checkbox-group>
 
-                                    <div class="d-flex gap-2 mt-2 w-100" style="max-width: 440px;">
+                                    <div v-if="canManageBruneiFields" class="d-flex gap-2 mt-2 w-100" style="max-width: 440px;">
                                         <el-input
                                             v-model="quickNewPref"
                                             size="small"
@@ -623,10 +623,13 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
-import { Link, router } from '@inertiajs/vue3';
+import { ref, computed, onMounted } from 'vue';
+import { Link, router, usePage } from '@inertiajs/vue3';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import axios from 'axios';
+
+const page = usePage();
+const canManageBruneiFields = computed(() => ['owner', 'admin_brunei'].includes(page.props.user?.level));
 
 const props = defineProps({
     editMode: {

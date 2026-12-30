@@ -108,10 +108,22 @@
                                         <Link :href="route('admin.pekerja.show', scope.row.id)" class="btn btn-sm btn-info text-white" title="Preview Biodata PDF">
                                             <i class="fa fa-eye me-1"></i> Details
                                         </Link>
-                                        <button type="button" class="btn btn-sm btn-success" @click="openStatusModal(scope.row)" title="Change Status (Available / Placed)">
+                                        <button
+                                            v-if="['owner', 'admin_brunei'].includes($page.props.user?.level)"
+                                            type="button"
+                                            class="btn btn-sm btn-success"
+                                            @click="openStatusModal(scope.row)"
+                                            title="Change Status (Available / Placed)"
+                                        >
                                             <i class="fa fa-check"></i>
                                         </button>
-                                        <button type="button" class="btn btn-sm btn-outline-danger" @click="hapus(scope.row.id)" title="Delete Biodata">
+                                        <button
+                                            v-if="['owner', 'admin_brunei'].includes($page.props.user?.level) || scope.row.status !== 'diterima'"
+                                            type="button"
+                                            class="btn btn-sm btn-outline-danger"
+                                            @click="hapus(scope.row.id)"
+                                            title="Delete Biodata"
+                                        >
                                             <i class="fa fa-trash"></i>
                                         </button>
                                     </div>

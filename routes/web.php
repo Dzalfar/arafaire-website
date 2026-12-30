@@ -99,7 +99,7 @@ Route::prefix('admin')->namespace('Admin')->name('admin.')->group(function () {
         });
     });
 
-    Route::middleware('auth:admin')->group(function () {
+    Route::middleware(['auth:admin', 'admin.role:owner,admin_brunei,admin_indonesia'])->group(function () {
 
         Route::prefix('/password')->group(function () {
             Route::get('/', 'UserController@password')->name('password');
@@ -131,12 +131,14 @@ Route::prefix('admin')->namespace('Admin')->name('admin.')->group(function () {
             Route::delete('/{id}/delete', 'PekerjaController@destroy')->whereNumber('id')->name('delete');
         });
 
-        // Master Work Preferences (Tambah / Ubah / Hapus langsung dari Form Pekerja)
+        // Master Work Preferences (Pilih untuk semua admin; Tambah / Ubah / Hapus khusus Owner & Admin Brunei)
         Route::prefix('/work-preferences')->name('work-preferences.')->group(function () {
             Route::get('/', 'WorkPreferenceController@index')->name('index');
-            Route::post('/', 'WorkPreferenceController@store')->name('store');
-            Route::put('/{id}', 'WorkPreferenceController@update')->name('update');
-            Route::delete('/{id}', 'WorkPreferenceController@destroy')->name('delete');
+            Route::middleware('admin.role:owner,admin_brunei')->group(function () {
+                Route::post('/', 'WorkPreferenceController@store')->name('store');
+                Route::put('/{id}', 'WorkPreferenceController@update')->name('update');
+                Route::delete('/{id}', 'WorkPreferenceController@destroy')->name('delete');
+            });
         });
 
         // Routes khusus Owner & Admin Brunei (Admin Indonesia ditolak 403)

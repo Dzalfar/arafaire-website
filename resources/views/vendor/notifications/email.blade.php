@@ -40,7 +40,7 @@
 {{ $salutation }}
 @else
 @lang('Salam Hangat'),<br>
-AGAFIA ADDA MANDIRI
+Arafaire Employment Agency
 @endif
 
 {{-- Subcopy --}}

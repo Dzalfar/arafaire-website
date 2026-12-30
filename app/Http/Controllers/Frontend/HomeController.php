@@ -12,10 +12,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $banner = [
-            '/images/banner/Agafia-Adda-Mandiri.jpg',
-            '/images/banner/Agafia-Adda-Mandiri-PT-1.jpg'
-        ];
+        $banner = [];
 
         try {
             $jobs = Lowongan::where('status', 'buka')
